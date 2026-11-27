@@ -7,12 +7,14 @@
 #include <memory>
 #include <utility>
 
+class GameObjectManager;
 
 // コンポーネントを入れるだけの入れ物。継承しない
 class GameObject final
 {
 public:
-	GameObject(Handle handle, Scene* scene) : _handle(handle), _scene(scene)
+	GameObject(Handle handle, Scene* scene, GameObjectManager* gameObjectManager) : 
+		_handle(handle), _scene(scene), _objectManager(gameObjectManager)
 	{
 		_transform = AddComponent<TransformComponent>();
 	}
@@ -26,7 +28,7 @@ public:
 	bool IsActive() const { return _isActive; }
 
 	// Update中に呼ばれるDestroyでフラグを立てるだけ
-	void Destroy() { _isDestroyed = true; }
+	void Destroy();
 	bool IsDestroyed() const { return _isDestroyed; }
 	// 遅延破棄の処理
 	void OnDestroy();
@@ -73,6 +75,7 @@ private:
 	std::vector<std::unique_ptr<Component>> _components;
 	TransformComponent* _transform = nullptr;
 	Scene* _scene = nullptr;
+	GameObjectManager* _objectManager = nullptr;
 
 	// ゲームオブジェクトがアクティブかどうか
 	bool _isActive = true;	

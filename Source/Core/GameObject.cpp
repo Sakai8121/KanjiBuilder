@@ -1,4 +1,6 @@
-﻿#include <Core/GameObject.h>
+﻿#include "Core/GameObject.h"
+#include "Core/Scene.h"
+#include "Core/GameObjectManager.h"
 
 void GameObject::Start()
 {
@@ -21,6 +23,17 @@ void GameObject::Update(float deltaTime)
 		{
 			comp->Update(deltaTime);
 		}
+	}
+}
+
+void GameObject::Destroy()
+{
+	if (_isDestroyed) return;
+	_isDestroyed = true;
+
+	if (_objectManager != nullptr)
+	{
+		_objectManager->RegisterDestroy(_handle);
 	}
 }
 

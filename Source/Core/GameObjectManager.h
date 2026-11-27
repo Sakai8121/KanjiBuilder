@@ -18,8 +18,11 @@ public:
 	GameObjectManager() = default;
 	~GameObjectManager() = default;
 
+	// GameObject に this を渡すため、コピー・ムーブを禁止してアドレスを固定する
 	GameObjectManager(const GameObjectManager&) = delete;
 	GameObjectManager& operator=(const GameObjectManager&) = delete;
+	GameObjectManager(GameObjectManager&&) = delete;
+	GameObjectManager& operator=(GameObjectManager&&) = delete;
 
 	// GameObjectを生成する。ハンドルも発行して設定している
 	GameObject* Create(Scene* scene);
@@ -37,6 +40,9 @@ public:
 
 	// Start処理を見実行のオブジェクトキュー（シーン初期化以外の動的スポーンに対応するため）
 	void ProcessPendingStarts();
+
+	// GameObjectから破棄することを要求される
+	void RegisterDestroy(const Handle& handle);
 
 private:
 

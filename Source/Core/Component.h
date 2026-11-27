@@ -5,6 +5,9 @@ class Scene;
 
 class Component
 {
+	// 所有者である GameObject だけに _gameObject の設定とライフサイクル呼び出しを許可する。
+	// 1. public なセッターやライフサイクル関数による外部からの誤呼び出し・不変条件の破壊を防ぐため
+	// 2. 多数の派生クラスを作る Component で、コンストラクタ引数に GameObject* を毎回引き回す定型文をなくすため
 	friend class GameObject;
 
 public:
@@ -15,6 +18,13 @@ public:
 	Component(Component&&) = delete;
 	Component& operator=(Component&&) = delete;
 
+	void SetActive(bool isActive);
+	bool IsActive() const;
+	void Destroy();
+
+	GameObject* GetGameObject() const { return _gameObject; };
+
+protected:
 	virtual void Start() {};
 	virtual void Update(float deltaTime) {};
 	virtual void OnDestroy() {};
@@ -24,13 +34,6 @@ public:
 	// Startだと遅すぎる
 	virtual void OnAttach() {};
 
-	void SetActive(bool isActive);
-	bool IsActive() const;
-	void Destroy();
-
-	GameObject* GetGameObject() const { return _gameObject; };
-
-protected:
 	// Componentがシーン経由でシーンに紐づく公開APIにアクセスするために用意
 	// オブジェクトの生成やレンダラーシステムなどのAPI
 	// ※シーン固有のマネージャーはオブジェクトにアタッチする方式にするのでシーンの公開APIにしないことを注意

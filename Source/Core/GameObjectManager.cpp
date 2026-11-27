@@ -18,7 +18,7 @@ GameObject* GameObjectManager::Create(Scene* scene)
 	}
 
 	Handle handle = Handle(index, _slots[index].generation);
-	_slots[index].gameObject = std::make_unique<GameObject>(handle, scene);
+	_slots[index].gameObject = std::make_unique<GameObject>(handle, scene, this);
 
 	// 生成時に「Start待ちキュー」にハンドルを積んでおく
 	_pendingStarts.push_back(handle);
@@ -118,4 +118,9 @@ void GameObjectManager::ProcessPendingStarts()
 		// 残っているのが「非アクティブで持ち越した要素」だけなら無限ループ防止のため抜ける
 		if (!startedAny) break;
 	}
+}
+
+void GameObjectManager::RegisterDestroy(const Handle& handle)
+{
+	_pendingDestroys.push_back(handle);
 }
