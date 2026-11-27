@@ -16,6 +16,11 @@ void GameScene::OnStart()
 	backObj->GetTransform()->SetLocalPosition({ 300.0f, 300.0f });
 	backObj->AddComponent<ShapeRendererComponent>(120.0f, 120.0f, Color::Blue(), true, RenderLayer::Unit, 0);
 
+	// Order15: 緑色の半透明な少し中心をずらした円
+	auto* translucentObj = SpawnGameObject();
+	translucentObj->GetTransform()->SetLocalPosition({ 325.0f, 325.0f });
+	translucentObj->AddComponent<ShapeRendererComponent>(25.0f, Color( 60, 220, 100, 100), true, RenderLayer::Unit, 10);
+
 	// 背景レイヤー：白い大きな円
 	auto* rangeObj = SpawnGameObject();
 	rangeObj->GetTransform()->SetLocalPosition({ 300.0f, 300.0f });
