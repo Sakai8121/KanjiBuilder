@@ -2,15 +2,15 @@
 #include "Core/Interface/IRenderable.h"
 #include <algorithm>
 
-void RenderSystem::Register(IRenderable* renderer)
+void RenderSystem::Register(IRenderable& renderer)
 {
-	_renderers.push_back(renderer);
+	_renderers.push_back(&renderer);
 	MarkDirty();
 }
 
-void RenderSystem::Unregister(IRenderable* renderer)
+void RenderSystem::Unregister(IRenderable& renderer)
 {
-	std::erase(_renderers, renderer);
+	std::erase(_renderers, &renderer);
 }
 
 void RenderSystem::Render()

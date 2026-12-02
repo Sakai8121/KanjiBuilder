@@ -20,6 +20,10 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\Core\Application.cpp" />
+    <ClCompile Include="Source\Core\Collision\CircleCollider.cpp" />
+    <ClCompile Include="Source\Core\Collision\ColliderComponent.cpp" />
+    <ClCompile Include="Source\Core\Collision\CollisionInfo.cpp" />
+    <ClCompile Include="Source\Core\Collision\CollisionSystem.cpp" />
     <ClCompile Include="Source\Core\Color.cpp" />
     <ClCompile Include="Source\Core\Component.cpp" />
     <ClCompile Include="Source\Core\Event.cpp" />
@@ -29,6 +33,7 @@
     <ClCompile Include="Source\Core\GameEngine.cpp" />
     <ClCompile Include="Source\Core\Handle.cpp" />
     <ClCompile Include="Source\Core\InputManager.cpp" />
+    <ClCompile Include="Source\Core\Interface\ICollidable.cpp" />
     <ClCompile Include="Source\Core\Interface\IRenderable.cpp" />
     <ClCompile Include="Source\Core\Logger.cpp" />
     <ClCompile Include="Source\Core\Math.cpp" />
@@ -47,6 +52,10 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Core\Application.h" />
+    <ClInclude Include="Source\Core\Collision\CircleCollider.h" />
+    <ClInclude Include="Source\Core\Collision\ColliderComponent.h" />
+    <ClInclude Include="Source\Core\Collision\CollisionInfo.h" />
+    <ClInclude Include="Source\Core\Collision\CollisionSystem.h" />
     <ClInclude Include="Source\Core\Color.h" />
     <ClInclude Include="Source\Core\Component.h" />
     <ClInclude Include="Source\Core\Event.h" />
@@ -56,6 +65,7 @@
     <ClInclude Include="Source\Core\GameEngine.h" />
     <ClInclude Include="Source\Core\Handle.h" />
     <ClInclude Include="Source\Core\InputManager.h" />
+    <ClInclude Include="Source\Core\Interface\ICollidable.h" />
     <ClInclude Include="Source\Core\Interface\IRenderable.h" />
     <ClInclude Include="Source\Core\Logger.h" />
     <ClInclude Include="Source\Core\Math.h" />

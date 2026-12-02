@@ -23,7 +23,7 @@ void RendererComponent::OnAttach()
 	assert(GetGameObject() != nullptr && GetGameObject()->GetScene() != nullptr);
 	if (!_isRegistered)
 	{
-		GetGameObject()->GetScene()->GetRenderSystem().Register(this);
+		GetGameObject()->GetScene()->GetRenderSystem().Register(*this);
 		_isRegistered = true;
 	}
 
@@ -38,7 +38,7 @@ void RendererComponent::OnDestroy()
 
 	if (_isRegistered && GetGameObject() != nullptr && GetGameObject()->GetScene() != nullptr)
 	{
-		GetGameObject()->GetScene()->GetRenderSystem().Unregister(this);
+		GetGameObject()->GetScene()->GetRenderSystem().Unregister(*this);
 		_isRegistered = false;
 	}
 }

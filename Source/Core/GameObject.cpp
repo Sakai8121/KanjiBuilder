@@ -26,6 +26,17 @@ void GameObject::Update(float deltaTime)
 	}
 }
 
+void GameObject::NotifyCollision(const CollisionInfo& info)
+{
+	for (auto& comp : _components)
+	{
+		if (comp->IsActive())
+		{
+			comp->OnCollistion(info);
+		}
+	}
+}
+
 void GameObject::Destroy()
 {
 	if (_isDestroyed) return;

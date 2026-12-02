@@ -15,8 +15,8 @@ public:
 	RenderSystem(const RenderSystem&) = delete;
 	RenderSystem& operator=(const RenderSystem&) = delete;
 
-	void Register(IRenderable* renderer);
-	void Unregister(IRenderable* renderer);
+	void Register(IRenderable& renderer);
+	void Unregister(IRenderable& renderer);
 
 	// レイヤーや順序が変更された際にIRenderableから呼ばれる
 	void MarkDirty() { _isDirty = true; }

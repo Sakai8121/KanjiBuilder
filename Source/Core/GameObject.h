@@ -27,6 +27,9 @@ public:
 	void SetActive(bool isActive) { _isActive = isActive; }
 	bool IsActive() const { return _isActive; }
 
+	// 衝突検知したときに全コンポーネントに通知する
+	void NotifyCollision(const CollisionInfo& info);
+
 	// Update中に呼ばれるDestroyでフラグを立てるだけ
 	void Destroy();
 	bool IsDestroyed() const { return _isDestroyed; }
