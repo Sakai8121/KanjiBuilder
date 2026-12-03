@@ -1,19 +1,59 @@
-﻿#include <Core/GameObject.h>
+﻿#include "Core/GameObject.h"
+#include "Core/Scene.h"
+#include "Core/GameObjectManager.h"
 
-void GameObject::Update(float deltaTime)
+void GameObject::Start()
 {
-	if (!isActive) return;
-	for (auto& comp : components)
+	if (!_isActive || _isDestroyed) return;
+	for (auto& comp : _components)
 	{
-		comp->Update(deltaTime);
+		if (comp->IsActive())
+		{
+			comp->Start();
+		}
 	}
 }
 
-void GameObject::Draw()
+void GameObject::Update(float deltaTime)
 {
-	if (!isActive) return;
-	for (auto& comp : components)
+	if (!_isActive || _isDestroyed) return;
+
+	float scaleDt = deltaTime * _localTimeScale;
+	for (auto& comp : _components)
 	{
-		comp->Draw();
+		if (comp->IsActive())
+		{
+			comp->Update(scaleDt);
+		}
+	}
+}
+
+void GameObject::NotifyCollision(const CollisionInfo& info)
+{
+	for (auto& comp : _components)
+	{
+		if (comp->IsActive())
+		{
+			comp->OnCollision(info);
+		}
+	}
+}
+
+void GameObject::Destroy()
+{
+	if (_isDestroyed) return;
+	_isDestroyed = true;
+
+	if (_objectManager != nullptr)
+	{
+		_objectManager->RegisterDestroy(_handle);
+	}
+}
+
+void GameObject::OnDestroy()
+{
+	for (auto& comp : _components)
+	{
+		comp->OnDestroy();
 	}
 }

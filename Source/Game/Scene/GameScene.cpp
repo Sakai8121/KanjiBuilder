@@ -1,0 +1,28 @@
+﻿#include "Game/Scene/GameScene.h"
+#include "Core/Renderer/ShapeRendererComponent.h"
+#include "Core/GameObject.h"
+
+void GameScene::OnStart()
+{
+	// レンダリングのテスト
+	
+	// Order10：赤くて小さな矩形
+	auto* frontObj = SpawnGameObject();
+	frontObj->GetTransform()->SetLocalPosition({ 300.0f, 300.0f });
+	frontObj->AddComponent<ShapeRendererComponent>(50.0f, 50.0f, Color::Red(), true, RenderLayer::Unit, 10);
+
+	// Order0: 青い大きな矩形
+	auto* backObj = SpawnGameObject();
+	backObj->GetTransform()->SetLocalPosition({ 300.0f, 300.0f });
+	backObj->AddComponent<ShapeRendererComponent>(120.0f, 120.0f, Color::Blue(), true, RenderLayer::Unit, 0);
+
+	// Order15: 緑色の半透明な少し中心をずらした円
+	auto* translucentObj = SpawnGameObject();
+	translucentObj->GetTransform()->SetLocalPosition({ 325.0f, 325.0f });
+	translucentObj->AddComponent<ShapeRendererComponent>(25.0f, Color( 60, 220, 100, 100), true, RenderLayer::Unit, 10);
+
+	// 背景レイヤー：白い大きな円
+	auto* rangeObj = SpawnGameObject();
+	rangeObj->GetTransform()->SetLocalPosition({ 300.0f, 300.0f });
+	rangeObj->AddComponent<ShapeRendererComponent>(150.0f, Color::White(), false, RenderLayer::Background, 0);
+}

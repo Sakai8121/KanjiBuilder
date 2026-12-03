@@ -1,18 +1,50 @@
 ﻿#pragma once
 
-#include <Core/Component.h>
-
+#include "Core/Component.h"
+#include "Core/Handle.h"
+#include "Core/TransformComponent.h"
 #include <vector>
 #include <memory>
 #include <utility>
 
-class GameObject
+class GameObjectManager;
+
+// コンポーネントを入れるだけの入れ物。継承しない
+class GameObject final
 {
 public:
-	virtual ~GameObject() = default;
+	GameObject(Handle handle, Scene* scene, GameObjectManager* gameObjectManager) : 
+		_handle(handle), _scene(scene), _objectManager(gameObjectManager)
+	{
+		_transform = AddComponent<TransformComponent>();
+	}
+	~GameObject() = default;
 
+	void Start();
 	void Update(float deltaTime);
-	void Draw();
+	Handle GetHandle() const { return _handle; }
+
+	void SetActive(bool isActive) { _isActive = isActive; }
+	bool IsActive() const { return _isActive; }
+
+	// 衝突検知したときに全コンポーネントに通知する
+	void NotifyCollision(const CollisionInfo& info);
+
+	// Update中に呼ばれるDestroyでフラグを立てるだけ
+	void Destroy();
+	bool IsDestroyed() const { return _isDestroyed; }
+	// 遅延破棄の処理
+	void OnDestroy();
+
+	// TransformComponentは専用アクセサを用意しておく
+	TransformComponent* GetTransform() const { return _transform; }
+
+	// このゲームオブジェクトが所属するシーンの公開
+	Scene* GetScene() const { return _scene; }
+
+	// GameObjectごとのローカルタイムスケールに関するメソッド
+	void SetLocalTimeScale(float scale) { _localTimeScale = std::max(scale, 0.0f); }
+	float GetLocalTimeScale() const { return _localTimeScale; }
 
 	// コンポーネントを追加し、参照用の生ポインタを返す
 	template <typename T, typename... Args>
@@ -24,10 +56,10 @@ public:
 
 		T* rawPtr = comp.get();
 
-		rawPtr->gameObject = this;
+		rawPtr->_gameObject = this;
+		_components.push_back(std::move(comp));
 
-		components.push_back(std::move(comp));
-
+		rawPtr->OnAttach(); // 所有者（gameObject）が確定した後に行う初期化
 		return rawPtr;
 	}
 
@@ -35,7 +67,7 @@ public:
 	template <typename T>
 	T* GetComponent()
 	{
-		for (auto& comp : components)
+		for (auto& comp : _components)
 		{
 			if (T* casted = dynamic_cast<T*>(comp.get()))
 			{
@@ -45,7 +77,21 @@ public:
 
 		return nullptr;
 	}
+
 private:
-	std::vector<std::unique_ptr<Component>> components;
-	bool isActive = true;
+	std::vector<std::unique_ptr<Component>> _components;
+	TransformComponent* _transform = nullptr;
+	Scene* _scene = nullptr;
+	GameObjectManager* _objectManager = nullptr;
+
+	// ゲームオブジェクトがアクティブかどうか
+	bool _isActive = true;	
+	// 遅延破棄用
+	bool _isDestroyed = false;
+
+	// 無効な状態があることに注意。デフォルト初期化は無効な状態で初期化される
+	Handle _handle;
+
+	// ゲームオブジェクトごとのローカルタイムスケール
+	float _localTimeScale = 1.0f;
 };
