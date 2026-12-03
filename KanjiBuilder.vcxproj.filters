@@ -43,6 +43,12 @@
     <Filter Include="ヘッダー ファイル\Core\Renderer">
       <UniqueIdentifier>{c189b6e0-8e52-4bf3-bc06-4d9eeb7e1c70}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ヘッダー ファイル\Core\Collision">
+      <UniqueIdentifier>{f8f85bc1-2a80-4852-9769-0a82f267930a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\Core\Collision">
+      <UniqueIdentifier>{bd73a248-853d-4407-8aa8-c8712b3652c2}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\Core\Subscription.cpp">
@@ -120,20 +126,20 @@
     <ClCompile Include="Source\Core\Renderer\ShapeRendererComponent.cpp">
       <Filter>ソース ファイル\Core\Renderer</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Core\Interface\ICollidable.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Core\Collision\CollisionInfo.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="Source\Core\Collision\CircleCollider.cpp">
+      <Filter>ソース ファイル\Core\Collision</Filter>
     </ClCompile>
     <ClCompile Include="Source\Core\Collision\ColliderComponent.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>ソース ファイル\Core\Collision</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Core\Collision\CircleCollider.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="Source\Core\Collision\CollisionInfo.cpp">
+      <Filter>ソース ファイル\Core\Collision</Filter>
     </ClCompile>
     <ClCompile Include="Source\Core\Collision\CollisionSystem.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>ソース ファイル\Core\Collision</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\Interface\ICollidable.cpp">
+      <Filter>ソース ファイル\Core\Collision</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -212,20 +218,20 @@
     <ClInclude Include="Source\Core\Renderer\ShapeRendererComponent.h">
       <Filter>ヘッダー ファイル\Core\Renderer</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Core\Interface\ICollidable.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Core\Collision\CollisionInfo.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Source\Core\Collision\CircleCollider.h">
+      <Filter>ヘッダー ファイル\Core\Collision</Filter>
     </ClInclude>
     <ClInclude Include="Source\Core\Collision\ColliderComponent.h">
-      <Filter>ヘッダー ファイル</Filter>
+      <Filter>ヘッダー ファイル\Core\Collision</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Core\Collision\CircleCollider.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Source\Core\Collision\CollisionInfo.h">
+      <Filter>ヘッダー ファイル\Core\Collision</Filter>
     </ClInclude>
     <ClInclude Include="Source\Core\Collision\CollisionSystem.h">
-      <Filter>ヘッダー ファイル</Filter>
+      <Filter>ヘッダー ファイル\Core\Collision</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\Interface\ICollidable.h">
+      <Filter>ヘッダー ファイル\Core\Collision</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
