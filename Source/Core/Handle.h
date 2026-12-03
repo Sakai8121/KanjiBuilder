@@ -18,6 +18,10 @@ public:
 	// そのスロットが使われるのは何回目か
 	unsigned int Generation;
 
+	bool operator==(const Handle& other) const
+	{
+		return Index == other.Index && Generation == other.Generation;
+	}
 private:
 	// 無効なIndex（ここまで到達する前にゲームはクラッシュする）
 	static constexpr unsigned int kInvalidIndex = std::numeric_limits<unsigned int>::max();

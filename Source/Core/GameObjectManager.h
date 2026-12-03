@@ -38,7 +38,7 @@ public:
 	// 破棄フラグが立ったオブジェクトの遅延破棄（GC）
 	void ProcessGC();
 
-	// Start処理を見実行のオブジェクトキュー（シーン初期化以外の動的スポーンに対応するため）
+	// Start処理を未実行のオブジェクトキュー（シーン初期化以外の動的スポーンに対応するため）
 	void ProcessPendingStarts();
 
 	// GameObjectから破棄することを要求される

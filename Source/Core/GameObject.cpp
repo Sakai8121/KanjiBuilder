@@ -32,7 +32,7 @@ void GameObject::NotifyCollision(const CollisionInfo& info)
 	{
 		if (comp->IsActive())
 		{
-			comp->OnCollistion(info);
+			comp->OnCollision(info);
 		}
 	}
 }

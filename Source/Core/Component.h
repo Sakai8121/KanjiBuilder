@@ -34,7 +34,7 @@ protected:
 	// コンストラクタだと_gameObjectがセットされていなくてnullptrなのでだめ
 	// Startだと遅すぎる
 	virtual void OnAttach() {};
-	virtual void OnCollistion(const CollisionInfo& info) {};
+	virtual void OnCollision(const CollisionInfo& info) {};
 
 	// Componentがシーン経由でシーンに紐づく公開APIにアクセスするために用意
 	// オブジェクトの生成やレンダラーシステムなどのAPI

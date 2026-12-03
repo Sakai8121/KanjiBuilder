@@ -32,4 +32,7 @@ private:
 	static bool CheckShapeOverlap(const ColliderShape& shapeA, const ColliderShape& shapeB);
 
 	std::vector<ICollidable*> _colliders;
+	// ローカル変数にするとCollisionの衝突発生のたびにヒープ確保が走るため、
+	// メンバーとして保持し、毎フレームclear()で確保済みメモリを再利用する
+	std::vector<PendingNotification> _notifications;
 };

@@ -1,9 +1,11 @@
 ﻿#include "Core/RenderSystem.h"
 #include "Core/Interface/IRenderable.h"
 #include <algorithm>
+#include <cassert>
 
 void RenderSystem::Register(IRenderable& renderer)
 {
+	assert(std::find(_renderers.begin(), _renderers.end(), &renderer) == _renderers.end());
 	_renderers.push_back(&renderer);
 	MarkDirty();
 }
