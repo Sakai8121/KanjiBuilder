@@ -42,6 +42,10 @@ public:
 	// このゲームオブジェクトが所属するシーンの公開
 	Scene* GetScene() const { return _scene; }
 
+	// GameObjectごとのローカルタイムスケールに関するメソッド
+	void SetLocalTimeScale(float scale) { _localTimeScale = std::max(scale, 0.0f); }
+	float GetLocalTimeScale() const { return _localTimeScale; }
+
 	// コンポーネントを追加し、参照用の生ポインタを返す
 	template <typename T, typename... Args>
 	T* AddComponent(Args&&... args)
@@ -87,4 +91,7 @@ private:
 
 	// 無効な状態があることに注意。デフォルト初期化は無効な状態で初期化される
 	Handle _handle;
+
+	// ゲームオブジェクトごとのローカルタイムスケール
+	float _localTimeScale = 1.0f;
 };
