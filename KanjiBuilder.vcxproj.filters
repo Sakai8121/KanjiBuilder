@@ -13,30 +13,225 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="ソース ファイル\Core">
+      <UniqueIdentifier>{51784d39-3ad7-4b45-b4bc-2b1af2211241}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\Core">
+      <UniqueIdentifier>{1468ea9b-260c-4a87-a6b1-9f363e47cfe8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\Game">
+      <UniqueIdentifier>{cc1a032f-6306-41d2-9dfa-244993241ebd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\Game">
+      <UniqueIdentifier>{b94a71c4-0aef-4a96-883e-e9b792f59004}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\Game\Scene">
+      <UniqueIdentifier>{f6edb916-19d0-4840-882c-e48c711f344d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\Game\Scene">
+      <UniqueIdentifier>{5a630981-a1e3-474e-91cb-47cc92cb69c3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\Core\Interface">
+      <UniqueIdentifier>{0b593f73-7f6c-4de1-a4d8-fee3e688a158}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\Core\Interface">
+      <UniqueIdentifier>{134ae55b-b34c-4c14-9d4e-dd20ae549056}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\Core\Renderer">
+      <UniqueIdentifier>{e3e972dd-5af5-4fc7-a883-c48351b473ab}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\Core\Renderer">
+      <UniqueIdentifier>{c189b6e0-8e52-4bf3-bc06-4d9eeb7e1c70}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\Core\Collision">
+      <UniqueIdentifier>{f8f85bc1-2a80-4852-9769-0a82f267930a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\Core\Collision">
+      <UniqueIdentifier>{bd73a248-853d-4407-8aa8-c8712b3652c2}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Source\main.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="Source\Core\Subscription.cpp">
+      <Filter>ソース ファイル\Core</Filter>
     </ClCompile>
     <ClCompile Include="Source\Core\Application.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>ソース ファイル\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\Component.cpp">
+      <Filter>ソース ファイル\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\Event.cpp">
+      <Filter>ソース ファイル\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\EventBus.cpp">
+      <Filter>ソース ファイル\Core</Filter>
     </ClCompile>
     <ClCompile Include="Source\Core\GameConfig.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>ソース ファイル\Core</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Core\Looper.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="Source\Core\GameObject.cpp">
+      <Filter>ソース ファイル\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\GameEngine.cpp">
+      <Filter>ソース ファイル\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\Handle.cpp">
+      <Filter>ソース ファイル\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\main.cpp">
+      <Filter>ソース ファイル\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Game\TestDrawComponent.cpp">
+      <Filter>ソース ファイル\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\Scene.cpp">
+      <Filter>ソース ファイル\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\SceneManager.cpp">
+      <Filter>ソース ファイル\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Game\Scene\GameScene.cpp">
+      <Filter>ソース ファイル\Game\Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\Logger.cpp">
+      <Filter>ソース ファイル\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\Time.cpp">
+      <Filter>ソース ファイル\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\InputManager.cpp">
+      <Filter>ソース ファイル\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\TransformComponent.cpp">
+      <Filter>ソース ファイル\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\Math.cpp">
+      <Filter>ソース ファイル\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\RendererComponent.cpp">
+      <Filter>ソース ファイル\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\RenderSystem.cpp">
+      <Filter>ソース ファイル\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\Color.cpp">
+      <Filter>ソース ファイル\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\GameObjectManager.cpp">
+      <Filter>ソース ファイル\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\Interface\IRenderable.cpp">
+      <Filter>ソース ファイル\Core\Interface</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\Renderer\ShapeRendererComponent.cpp">
+      <Filter>ソース ファイル\Core\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\Collision\CircleCollider.cpp">
+      <Filter>ソース ファイル\Core\Collision</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\Collision\ColliderComponent.cpp">
+      <Filter>ソース ファイル\Core\Collision</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\Collision\CollisionInfo.cpp">
+      <Filter>ソース ファイル\Core\Collision</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\Collision\CollisionSystem.cpp">
+      <Filter>ソース ファイル\Core\Collision</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\Interface\ICollidable.cpp">
+      <Filter>ソース ファイル\Core\Collision</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Source\Core\GameConfig.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Core\Looper.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
     <ClInclude Include="Source\Core\Application.h">
-      <Filter>ヘッダー ファイル</Filter>
+      <Filter>ヘッダー ファイル\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\Component.h">
+      <Filter>ヘッダー ファイル\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\Event.h">
+      <Filter>ヘッダー ファイル\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\EventBus.h">
+      <Filter>ヘッダー ファイル\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\GameConfig.h">
+      <Filter>ヘッダー ファイル\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\GameObject.h">
+      <Filter>ヘッダー ファイル\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\GameEngine.h">
+      <Filter>ヘッダー ファイル\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\Handle.h">
+      <Filter>ヘッダー ファイル\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Subscription.h">
+      <Filter>ヘッダー ファイル\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Game\TestDrawComponent.h">
+      <Filter>ヘッダー ファイル\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\Scene.h">
+      <Filter>ヘッダー ファイル\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\SceneManager.h">
+      <Filter>ヘッダー ファイル\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Game\Scene\GameScene.h">
+      <Filter>ヘッダー ファイル\Game\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\Logger.h">
+      <Filter>ヘッダー ファイル\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\Time.h">
+      <Filter>ヘッダー ファイル\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\InputManager.h">
+      <Filter>ヘッダー ファイル\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\TransformComponent.h">
+      <Filter>ヘッダー ファイル\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\Math.h">
+      <Filter>ヘッダー ファイル\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\RendererComponent.h">
+      <Filter>ヘッダー ファイル\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\RenderSystem.h">
+      <Filter>ヘッダー ファイル\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\Vector2.h">
+      <Filter>ヘッダー ファイル\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\Color.h">
+      <Filter>ヘッダー ファイル\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\GameObjectManager.h">
+      <Filter>ヘッダー ファイル\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\Interface\IRenderable.h">
+      <Filter>ヘッダー ファイル\Core\Interface</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\Renderer\ShapeRendererComponent.h">
+      <Filter>ヘッダー ファイル\Core\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\Collision\CircleCollider.h">
+      <Filter>ヘッダー ファイル\Core\Collision</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\Collision\ColliderComponent.h">
+      <Filter>ヘッダー ファイル\Core\Collision</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\Collision\CollisionInfo.h">
+      <Filter>ヘッダー ファイル\Core\Collision</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\Collision\CollisionSystem.h">
+      <Filter>ヘッダー ファイル\Core\Collision</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\Interface\ICollidable.h">
+      <Filter>ヘッダー ファイル\Core\Collision</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
