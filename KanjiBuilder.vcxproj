@@ -57,6 +57,7 @@
     <ClInclude Include="Source\Core\Color.h" />
     <ClInclude Include="Source\Core\Component.h" />
     <ClInclude Include="Source\Core\EngineContext.h" />
+    <ClInclude Include="Source\Core\EventBus.h" />
     <ClInclude Include="Source\Core\GameConfig.h" />
     <ClInclude Include="Source\Core\GameObject.h" />
     <ClInclude Include="Source\Core\GameEngine.h" />

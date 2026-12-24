@@ -2,6 +2,8 @@
 #include "Core/Renderer/ShapeRendererComponent.h"
 #include "Core/GameObject.h"
 #include "Core/Collision/CircleCollider.h"
+#include "Core/EngineContext.h"
+#include "Core/Logger.h"
 
 void GameScene::OnStart()
 {
@@ -27,6 +29,12 @@ void GameScene::OnStart()
 	rangeObj->GetTransform()->SetLocalPosition({ 300.0f, 300.0f });
 	rangeObj->AddComponent<ShapeRendererComponent>(150.0f, Color::White(), false, RenderLayer::Background, 0);
 
-	auto* obj = SpawnGameObject();
-	obj->AddComponent<CircleCollider>(10.0f, Vector2{}, CollisionLayer::Enemy, CollisionLayer::All);
+	// イベントバステスト
+	_testSubscription = GetContext().eventBus.Subscribe<TestEvent>(
+		[](const TestEvent& e)
+		{
+			if (e.value == 42) Log::Info("TestEvent OK\n");
+		});
+
+	GetContext().eventBus.Publish(TestEvent{ 42 });
 }

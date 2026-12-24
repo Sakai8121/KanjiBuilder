@@ -1,12 +1,14 @@
 ﻿#pragma once
 
+class EventBus;
 class InputManager;
 class Time;
 class SceneManager;
 
 struct EngineContext
 {
-	InputManager& input;
+	EventBus& eventBus;
+	InputManager& inputManager;
 	Time& time;
-	SceneManager& scenes;
+	SceneManager& sceneManager;
 };

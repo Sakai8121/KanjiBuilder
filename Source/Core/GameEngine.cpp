@@ -7,7 +7,7 @@
 
 GameEngine::GameEngine(std::unique_ptr<Scene> firstScene)
 {
-    _input.Init(); // シーンより先に初期化
+    _inputManager.Init(); // シーンより先に初期化
     _sceneManager.Init(_context, std::move(firstScene));
 }
 
@@ -15,7 +15,7 @@ void GameEngine::Loop()
 {
     while (ProcessMessage() == 0) {
 		_time.Update();
-        _input.Update(); // シーン更新より前
+        _inputManager.Update(); // シーン更新より前
         ClearDrawScreen();
 
         // --- ゲーム更新・描画処理 ---
