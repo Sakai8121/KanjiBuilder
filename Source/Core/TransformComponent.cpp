@@ -13,7 +13,9 @@ TransformComponent::~TransformComponent()
 	{
 		if (child != nullptr)
 		{
-			child->SetParent(nullptr);
+			// SetParent(nullptr)をすると、
+			// _childrenが変更されることでイテレータが無効化されて未定義動作につながる
+			child->_parent = nullptr;
 		}
 	}
 	_children.clear();
