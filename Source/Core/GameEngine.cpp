@@ -5,17 +5,19 @@
 #include <algorithm>
 #include "Core/Logger.h"
 #include "Core/Time.h"
+#include "Core/InputManager.h"
 
 GameEngine::GameEngine()
 {
+    InputManager::GetInstance().Init(); // シーンより先に初期化
     SceneManager::GetInstance().Init();
 }
 
 void GameEngine::Loop()
 {
-    while (ProcessMessage() == 0 && CheckHitKey(KEY_INPUT_ESCAPE) == 0) {
+    while (ProcessMessage() == 0) {
 		Time::GetInstance().Update();
-
+        InputManager::GetInstance().Update(); // シーン更新より前
         ClearDrawScreen();
 
         // --- ゲーム更新・描画処理 ---

@@ -80,8 +80,8 @@ private:
 
 	std::array<bool, KeyCount> _currentKeys{};
 	std::array<bool, KeyCount> _prevKeys{};
-	std::array<bool, KeyCount> _currentMouseButtons{};
-	std::array<bool, KeyCount> _prevMouseButtons{};
+	std::array<bool, MouseButtonCount> _currentMouseButtons{};
+	std::array<bool, MouseButtonCount> _prevMouseButtons{};
 
 	Vector2 _currentMousePosition = Vector2::Zero();
 	Vector2 _prevMousePosition = Vector2::Zero();
