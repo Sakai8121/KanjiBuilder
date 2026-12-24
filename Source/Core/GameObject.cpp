@@ -4,7 +4,9 @@
 
 void GameObject::Start()
 {
-	if (!_isActive || _isDestroyed) return;
+	if (_isStarted || !_isActive || _isDestroyed) return;
+	_isStarted = true;
+
 	for (auto& comp : _components)
 	{
 		if (comp->IsActive())
@@ -16,7 +18,7 @@ void GameObject::Start()
 
 void GameObject::Update(float deltaTime)
 {
-	if (!_isActive || _isDestroyed) return;
+	if (!_isStarted || !_isActive || _isDestroyed) return;
 
 	float scaleDt = deltaTime * _localTimeScale;
 	for (auto& comp : _components)

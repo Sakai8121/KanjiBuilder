@@ -27,6 +27,8 @@ public:
 	void SetActive(bool isActive) { _isActive = isActive; }
 	bool IsActive() const { return _isActive; }
 
+	bool IsStarted() const { return _isStarted; }
+
 	// 衝突検知したときに全コンポーネントに通知する
 	void NotifyCollision(const CollisionInfo& info);
 
@@ -91,6 +93,8 @@ private:
 	bool _isActive = true;	
 	// 遅延破棄用
 	bool _isDestroyed = false;
+	// Start前のUpdateを防ぐためのフラグ
+	bool _isStarted = false;
 
 	// 無効な状態があることに注意。デフォルト初期化は無効な状態で初期化される
 	Handle _handle;

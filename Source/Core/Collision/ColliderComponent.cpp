@@ -8,7 +8,7 @@ bool ColliderComponent::CanCollide() const
     if (owner == nullptr)
         return false;
 
-    return IsActive() && owner->IsActive() && !owner->IsDestroyed();
+    return IsActive() && owner->IsStarted() && owner->IsActive() && !owner->IsDestroyed();
 }
 
 Handle ColliderComponent::GetOwnerHandle() const
