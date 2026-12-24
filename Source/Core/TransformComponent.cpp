@@ -80,7 +80,7 @@ void TransformComponent::LookAt(const Vector2& targetWorldPos)
 
 void TransformComponent::SetParent(TransformComponent* newParent)
 {
-	if (_parent == newParent || _parent == this) return;
+	if (_parent == newParent || newParent == this) return;
 
 	if (_parent != nullptr)
 	{
