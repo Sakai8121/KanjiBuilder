@@ -108,12 +108,6 @@
     <ClCompile Include="Source\Core\Math.cpp">
       <Filter>ソース ファイル\Core</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Core\RendererComponent.cpp">
-      <Filter>ソース ファイル\Core</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Core\RenderSystem.cpp">
-      <Filter>ソース ファイル\Core</Filter>
-    </ClCompile>
     <ClCompile Include="Source\Core\Color.cpp">
       <Filter>ソース ファイル\Core</Filter>
     </ClCompile>
@@ -140,6 +134,12 @@
     </ClCompile>
     <ClCompile Include="Source\Core\Interface\ICollidable.cpp">
       <Filter>ソース ファイル\Core\Collision</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\RendererComponent.cpp">
+      <Filter>ソース ファイル\Core\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\RenderSystem.cpp">
+      <Filter>ソース ファイル\Core\Renderer</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -197,12 +197,6 @@
     <ClInclude Include="Source\Core\Math.h">
       <Filter>ヘッダー ファイル\Core</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Core\RendererComponent.h">
-      <Filter>ヘッダー ファイル\Core</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Core\RenderSystem.h">
-      <Filter>ヘッダー ファイル\Core</Filter>
-    </ClInclude>
     <ClInclude Include="Source\Core\Vector2.h">
       <Filter>ヘッダー ファイル\Core</Filter>
     </ClInclude>
@@ -232,6 +226,12 @@
     </ClInclude>
     <ClInclude Include="Source\Core\Interface\ICollidable.h">
       <Filter>ヘッダー ファイル\Core\Collision</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\RendererComponent.h">
+      <Filter>ヘッダー ファイル\Core\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\RenderSystem.h">
+      <Filter>ヘッダー ファイル\Core\Renderer</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

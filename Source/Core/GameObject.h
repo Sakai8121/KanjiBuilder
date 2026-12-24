@@ -59,7 +59,10 @@ public:
 		rawPtr->_gameObject = this;
 		_components.push_back(std::move(comp));
 
-		rawPtr->OnAttach(); // 所有者（gameObject）が確定した後に行う初期化
+		// 所有者（gameObject）が確定した後に行う初期化
+		// スタティックキャストをするのは、OnAttachの誤呼び出しを防ぐためにProtectedにしておきたくて、
+		// Component基底だけがGameObjectのfriendクラスだから。
+		static_cast<Component*>(rawPtr)->OnAttach();
 		return rawPtr;
 	}
 

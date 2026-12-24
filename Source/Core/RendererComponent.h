@@ -16,15 +16,14 @@ public:
 	RenderLayer GetRenderLayer() const override;
 	int GetOrderInLayer() const override;
 
-	// final をつけることで、派生クラスでオーバーライドさせず、OnRendererAttachやOnRendererDestroyをオーバーライドさせる
-	// OnAttachとOnDestroyをオーバーライド出来るようにすると、このコンポーネントの呼び忘れが発生する可能性が高いから
-	void OnAttach() final;
-	void OnDestroy() final;
-
 	void SetRenderLayer(RenderLayer);
 	void SetOrderInLayer(int);
 
 protected:
+	// final をつけることで、派生クラスでオーバーライドさせず、OnRendererAttachやOnRendererDestroyをオーバーライドさせる
+	// OnAttachとOnDestroyをオーバーライド出来るようにすると、このコンポーネントの呼び忘れが発生する可能性が高いから
+	void OnAttach() final;
+	void OnDestroy() final;
 	// 派生クラスで初期化・後始末が必要なときは、こちらをオーバーライドする
 	// OnAttachとOnDestroyを素直にオーバーライドさせたときの呼び忘れが物理的に不可能になる
 	virtual void OnRendererAttach() {}
