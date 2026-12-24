@@ -53,7 +53,9 @@ float TransformComponent::GetWorldRotation() const
 Vector2 TransformComponent::GetWorldScale() const
 {
 	if (_parent == nullptr) return _localScale;
-	return _parent->GetWorldScale() + _localScale;
+
+	const Vector2 parentScale = _parent->GetWorldScale();
+	return { parentScale.x * _localScale.x, parentScale.y * _localScale.y };
 }
 
 void TransformComponent::LookAt(const Vector2& targetWorldPos)
