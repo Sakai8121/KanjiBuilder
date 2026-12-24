@@ -27,5 +27,8 @@ void GameEngine::Loop()
         SceneManager::GetInstance().Draw(); // 新しい状態での描画
 
         ScreenFlip();
+
+        // シーン操作の要求を実行する
+        SceneManager::GetInstance().ApplyPendingAction();
     }
 }

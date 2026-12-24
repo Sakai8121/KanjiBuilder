@@ -48,12 +48,16 @@ void SceneManager::RegisterPendingAction(
 
 void SceneManager::ApplyPendingAction()
 {
-	if (_pendingAction == SceneAction::None) return;
+	// 先に退避する（OnStart内の次の要求を受け付けるため）
+	const SceneAction action = std::exchange(_pendingAction, SceneAction::None);
+	std::unique_ptr<Scene> scene = std::move(_pendingScene);
 
-	switch (_pendingAction)
+	switch (action)
 	{
+	case SceneAction::None:
+		break;
 	case SceneAction::Push:
-		_stackScenes.push_back(std::move(_pendingScene));
+		_stackScenes.push_back(std::move(scene));
 		_stackScenes.back()->Start();
 		break;
 	case SceneAction::Pop:
@@ -61,12 +65,10 @@ void SceneManager::ApplyPendingAction()
 		break;
 	case SceneAction::Change:
 		_stackScenes.clear();
-		_stackScenes.push_back(std::move(_pendingScene));
+		_stackScenes.push_back(std::move(scene));
 		_stackScenes.back()->Start();
 		break;
 	}
-
-	_pendingAction = SceneAction::None;
 }
 
 void SceneManager::Update(float frameDt)
