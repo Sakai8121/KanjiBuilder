@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include <memory>
-#include <stack>
 #include <source_location>
+#include <vector>
 #include "Core/Scene.h"
 
 // 予約するアクションの種類
@@ -17,7 +17,7 @@ public:
 	SceneManager(const SceneManager&) = delete;
 	SceneManager& operator=(const SceneManager&) = delete;
 	SceneManager(SceneManager&&) = delete;
-	SceneManager&& operator=(SceneManager&&) = delete;
+	SceneManager& operator=(SceneManager&&) = delete;
 
 	void Init(EngineContext& context, std::unique_ptr<Scene> firstScene);
 	void Update(float frameDt);
