@@ -7,6 +7,6 @@
 class GameEngine
 {
 public:
-	GameEngine();
+	GameEngine(std::unique_ptr<Scene> firstScene);
 	void Loop();
 };

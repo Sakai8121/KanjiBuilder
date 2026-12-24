@@ -14,7 +14,7 @@ public:
 	// シングルトン
 	static SceneManager& GetInstance();
 
-	void Init();
+	void Init(std::unique_ptr<Scene> firstScene);
 	void Update(float frameDt);
 	void Draw();
 	void ProcessGC();

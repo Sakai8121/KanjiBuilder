@@ -1,5 +1,4 @@
 ﻿#include "Core/GameEngine.h"
-#include "Game/TestDrawComponent.h"
 #include "Core/EventBus.h"
 #include <Dxlib.h>
 #include <algorithm>
@@ -7,10 +6,10 @@
 #include "Core/Time.h"
 #include "Core/InputManager.h"
 
-GameEngine::GameEngine()
+GameEngine::GameEngine(std::unique_ptr<Scene> firstScene)
 {
     InputManager::GetInstance().Init(); // シーンより先に初期化
-    SceneManager::GetInstance().Init();
+    SceneManager::GetInstance().Init(std::move(firstScene));
 }
 
 void GameEngine::Loop()

@@ -1,5 +1,4 @@
 ﻿#include "Core/SceneManager.h"
-#include "Game/Scene/GameScene.h"
 #include "Core/Logger.h"
 
 SceneManager& SceneManager::GetInstance()
@@ -8,10 +7,10 @@ SceneManager& SceneManager::GetInstance()
 	return instance;
 }
 
-void SceneManager::Init()
+void SceneManager::Init(std::unique_ptr<Scene> firstScene)
 {
 	// 最初のシーンはとりあえずGameScene
-	_stackScenes.push_back(std::make_unique<GameScene>());
+	_stackScenes.push_back(std::move(firstScene));
 	_stackScenes.back()->Start();
 }
 

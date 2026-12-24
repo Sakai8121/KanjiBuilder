@@ -2,6 +2,7 @@
 #include <Dxlib.h>
 #include "Core/GameEngine.h"
 #include "Core/GameConfig.h"
+#include "Core/Scene.h"
 
 bool Application::Initialize()
 {
@@ -35,11 +36,11 @@ bool Application::Initialize()
 	return true;
 }
 
-void Application::Run()
+void Application::Run(std::unique_ptr<Scene> firstScene)
 {
 	// engineをRun()の中で定義することで、Run()を抜けるときに自動的にリソースが解放される。
 	// その後、Finalize()でDxLib_End()を呼ぶという流れにすることで、DxLib_End()の前にGameEngineのリソースが安全に解放されるようにする。
-	GameEngine engine;
+	GameEngine engine(std::move(firstScene));
 	engine.Loop();
 }
 
