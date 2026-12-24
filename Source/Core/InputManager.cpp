@@ -37,12 +37,6 @@ namespace
 	}
 }
 
-InputManager& InputManager::GetInstance()
-{
-	static InputManager instance;
-	return instance;
-}
-
 void InputManager::Init()
 {
 	// デフォルトのアクション割り当て（ここを変えればゲーム全体で一括変更される）

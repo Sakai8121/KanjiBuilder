@@ -3,18 +3,23 @@
 #include <stack>
 #include <source_location>
 #include "Core/Scene.h"
-#include "Core/Subscription.h"
 
 // 予約するアクションの種類
 enum class SceneAction { None, Push, Pop, Change };
 
+struct EngineContext;
+
 class SceneManager final
 {
 public:
-	// シングルトン
-	static SceneManager& GetInstance();
+	SceneManager() = default;
+	~SceneManager() = default;
+	SceneManager(const SceneManager&) = delete;
+	SceneManager& operator=(const SceneManager&) = delete;
+	SceneManager(SceneManager&&) = delete;
+	SceneManager&& operator=(SceneManager&&) = delete;
 
-	void Init(std::unique_ptr<Scene> firstScene);
+	void Init(EngineContext& context, std::unique_ptr<Scene> firstScene);
 	void Update(float frameDt);
 	void Draw();
 	void ProcessGC();
@@ -28,11 +33,6 @@ public:
 	void RequestChange(std::unique_ptr<Scene> scene, const std::source_location& location = std::source_location::current());
 
 private:
-	// シングルトンのための禁止事項
-	SceneManager() = default;
-	~SceneManager() = default;
-	SceneManager(const SceneManager&) = delete;
-
 	// スタックと予約状態
 	std::vector<std::unique_ptr<Scene>> _stackScenes;
 	SceneAction _pendingAction = SceneAction::None;
@@ -43,4 +43,7 @@ private:
 		SceneAction action,
 		std::unique_ptr<Scene> scene,
 		const std::source_location& location);
+
+	// GameEngineがEngineContextを保持しているから寿命の関係で生ポインタで問題ない
+	EngineContext* _context = nullptr;
 };

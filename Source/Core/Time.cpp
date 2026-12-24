@@ -1,12 +1,6 @@
 ﻿#include "Core/Time.h"
 #include <algorithm>
 
-Time& Time::GetInstance()
-{
-	static Time instance;
-	return instance;
-}
-
 void Time::Update()
 {
 	LONGLONG nowCount = GetNowHiPerformanceCount();

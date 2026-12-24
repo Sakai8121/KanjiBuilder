@@ -43,7 +43,8 @@ struct Vector2;
 class InputManager
 {
 public:
-	static InputManager& GetInstance();
+	InputManager() = default;
+	~InputManager() = default;
 	InputManager(const InputManager&) = delete;
 	InputManager& operator=(const InputManager&) = delete;
 	InputManager(InputManager&&) = delete;
@@ -69,9 +70,6 @@ public:
 	// 前フレームからの移動量
 	Vector2 GetMouseDelta() const { return _currentMousePosition - _prevMousePosition; }
 private:
-	InputManager() = default;
-	~InputManager() = default;
-
 	void BindAction(InputAction, KeyCode);
 	void BindAction(InputAction, MouseButton);
 

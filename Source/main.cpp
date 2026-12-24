@@ -7,8 +7,9 @@
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
 {
 	Application application;
-	if (application.Initialize()) {
-
+	if (application.Initialize()) 
+	{
+		// 最初のシーンはとりあえずGameScene
 		application.Run(std::make_unique<GameScene>());
 	}
 	application.Finalize();

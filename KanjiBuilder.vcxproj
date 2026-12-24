@@ -26,8 +26,7 @@
     <ClCompile Include="Source\Core\Collision\CollisionSystem.cpp" />
     <ClCompile Include="Source\Core\Color.cpp" />
     <ClCompile Include="Source\Core\Component.cpp" />
-    <ClCompile Include="Source\Core\Event.cpp" />
-    <ClCompile Include="Source\Core\EventBus.cpp" />
+    <ClCompile Include="Source\Core\EngineContext.cpp" />
     <ClCompile Include="Source\Core\GameConfig.cpp" />
     <ClCompile Include="Source\Core\GameObject.cpp" />
     <ClCompile Include="Source\Core\GameEngine.cpp" />
@@ -43,7 +42,6 @@
     <ClCompile Include="Source\Core\Scene.cpp" />
     <ClCompile Include="Source\Core\SceneManager.cpp" />
     <ClCompile Include="Source\Core\GameObjectManager.cpp" />
-    <ClCompile Include="Source\Core\Subscription.cpp" />
     <ClCompile Include="Source\Core\Time.cpp" />
     <ClCompile Include="Source\Core\TransformComponent.cpp" />
     <ClCompile Include="Source\Game\Scene\GameScene.cpp" />
@@ -58,8 +56,7 @@
     <ClInclude Include="Source\Core\Collision\CollisionSystem.h" />
     <ClInclude Include="Source\Core\Color.h" />
     <ClInclude Include="Source\Core\Component.h" />
-    <ClInclude Include="Source\Core\Event.h" />
-    <ClInclude Include="Source\Core\EventBus.h" />
+    <ClInclude Include="Source\Core\EngineContext.h" />
     <ClInclude Include="Source\Core\GameConfig.h" />
     <ClInclude Include="Source\Core\GameObject.h" />
     <ClInclude Include="Source\Core\GameEngine.h" />
@@ -80,7 +77,6 @@
     <ClInclude Include="Source\Core\Vector2.h" />
     <ClInclude Include="Source\Game\Scene\GameScene.h" />
     <ClInclude Include="Source\Game\TestDrawComponent.h" />
-    <ClInclude Include="Subscription.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>

@@ -1,8 +1,11 @@
 ﻿#include "Core/Scene.h"
 #include "Core/GameObject.h"
+#include "Core/EngineContext.h"
 
-void Scene::Start()
+void Scene::Start(EngineContext& context)
 {
+	_context = &context;
+
 	// 各シーンのスタート処理を呼ぶ
 	OnStart();
 

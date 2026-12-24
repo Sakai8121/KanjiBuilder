@@ -6,13 +6,15 @@
 #include "Core/RenderSystem.h"
 #include "Core/Collision/CollisionSystem.h"
 
+struct EngineContext;
+
 class Scene  
 {  
 public:
 	Scene() = default;
 	virtual ~Scene() = default;
 
-	void Start();  
+	void Start(EngineContext& context);
 	void Update(float frameDt)
 	{
 		// GameObjectのUpdateをして、座標が決定してから当たり判定
@@ -29,8 +31,11 @@ public:
 	CollisionSystem& GetCollisionSystem() { return _collisionSystem; }
 protected:
 	virtual void OnStart() {};
+	EngineContext& GetContext() const { return *_context; }
 
 private:
+	EngineContext* _context = nullptr;
+
 	// 依存されるシステム類を先に宣言し、_objectManager を最後に破棄させる
 	RenderSystem _renderSystem;
 	CollisionSystem _collisionSystem;

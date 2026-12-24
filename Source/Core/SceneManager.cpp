@@ -1,19 +1,6 @@
 ﻿#include "Core/SceneManager.h"
 #include "Core/Logger.h"
 
-SceneManager& SceneManager::GetInstance()
-{
-	static SceneManager instance;
-	return instance;
-}
-
-void SceneManager::Init(std::unique_ptr<Scene> firstScene)
-{
-	// 最初のシーンはとりあえずGameScene
-	_stackScenes.push_back(std::move(firstScene));
-	_stackScenes.back()->Start();
-}
-
 void SceneManager::RequestPush(std::unique_ptr<Scene> scene, const std::source_location& location)
 {
 	RegisterPendingAction(SceneAction::Push, std::move(scene), location);
@@ -57,7 +44,7 @@ void SceneManager::ApplyPendingAction()
 		break;
 	case SceneAction::Push:
 		_stackScenes.push_back(std::move(scene));
-		_stackScenes.back()->Start();
+		_stackScenes.back()->Start(*_context);
 		break;
 	case SceneAction::Pop:
 		if (!_stackScenes.empty()) _stackScenes.pop_back();
@@ -65,9 +52,17 @@ void SceneManager::ApplyPendingAction()
 	case SceneAction::Change:
 		_stackScenes.clear();
 		_stackScenes.push_back(std::move(scene));
-		_stackScenes.back()->Start();
+		_stackScenes.back()->Start(*_context);
 		break;
 	}
+}
+
+void SceneManager::Init(EngineContext& context, std::unique_ptr<Scene> firstScene)
+{
+	_context = &context;
+
+	_stackScenes.push_back(std::move(firstScene));
+	_stackScenes.back()->Start(context);
 }
 
 void SceneManager::Update(float frameDt)
