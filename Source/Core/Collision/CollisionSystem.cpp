@@ -17,20 +17,16 @@ namespace
 
 void CollisionSystem::Update(const GameObjectManager& objectManager)
 {
-	const size_t count = _colliders.size();
-	// コライダーが2つ以上ない場合は当たり判定を行う必要がないので早期リターン
-	if (count < 2)
-		return;
-
+	// コライダーが1つ以下でもExitを送る必要があるので、早期returnはしない
 	_notifications.clear();
+	std::map<PairKey, Contact> current;
 
-	// 判定ループ中に直接 NotifyCollision を呼ぶと、OnCollision 内でのオブジェクト生成や
-	// SetActive によって _colliders の走査が壊れるため、検出と通知を2段階に分ける。
-	
+	const size_t count = _colliders.size();
+
 	// 衝突ペアの検出と通知データの収集
-	for (size_t i = 0; i < count - 1; ++i)
+	for (size_t i = 0; i < count; ++i)
 	{
-		ICollidable* colliderA = _colliders[i];
+		ICollidable* colliderA = _colliders[i].collidable;
 		if (!colliderA->CanCollide())
 			continue;
 
@@ -38,7 +34,7 @@ void CollisionSystem::Update(const GameObjectManager& objectManager)
 
 		for (size_t j = i + 1; j < count; ++j)
 		{
-			ICollidable* colliderB = _colliders[j];
+			ICollidable* colliderB = _colliders[j].collidable;
 			if (!colliderB->CanCollide())
 				continue;
 
@@ -51,43 +47,59 @@ void CollisionSystem::Update(const GameObjectManager& objectManager)
 			if (!CheckShapeOverlap(shapeA, colliderB->GetShape()))
 				continue;
 
-			_notifications.push_back(PendingNotification{
-				colliderA->GetOwnerHandle(),
-				CollisionInfo{ colliderB->GetOwnerHandle(), colliderB->GetColliderComponent(), colliderB->GetLayer(), CollisionState::Enter }
-				});
-
-			_notifications.push_back(PendingNotification{
-				colliderB->GetOwnerHandle(),
-				CollisionInfo{ colliderA->GetOwnerHandle(), colliderA->GetColliderComponent(), colliderA->GetLayer(), CollisionState::Enter }
-				});
+			const Side sideA{ _colliders[i].id, colliderA->GetOwnerHandle(), colliderA->GetColliderComponent(), colliderA->GetLayer() };
+			const Side sideB{ _colliders[j].id, colliderB->GetOwnerHandle(), colliderB->GetColliderComponent(), colliderB->GetLayer() };
+			current.emplace(PairKey{ sideA.id, sideB.id }, Contact{ sideA, sideB });
 		}
 	}
 
-	// 遅延破棄(GC)のためメモリ上は安全だが、同フレーム内の別衝突で既に Destroy() された
-	// オブジェクトへ通知すると二重処理（単体弾が2体に当たる等）が起きるため target の生存を確認する。
-	// ※ 相手側(other)の破棄状態まで確認する案も検討したが、例えば同時ヒットした別の弾が
-	//    敵をすり抜ける不自然な挙動になるため、target のみを確認する仕様としている。
+	// 今回触れている：前回もあればStay、なければEnter
+	for (const auto& [key, contact] : current)
+	{
+		const CollisionState state = _contacts.contains(key) ? CollisionState::Stay : CollisionState::Enter;
+		AddNotification(contact.a, contact.b, state);
+		AddNotification(contact.b, contact.a, state);
+	}
+
+	// 前回だけ触れていた：Exit
+	for (const auto& [key, contact] : _contacts)
+	{
+		if (current.contains(key)) continue;
+		AddNotification(contact.a, contact.b, CollisionState::Exit);
+		AddNotification(contact.b, contact.a, CollisionState::Exit);
+	}
+
+	_contacts = std::move(current); // 次のフレームの「前回」にする
+
 	for (const auto& item : _notifications)
 	{
 		if (GameObject* target = objectManager.Get(item.targetObject))
 		{
 			if (target->IsActive() && !target->IsDestroyed())
-			{
 				target->NotifyCollision(item.info);
-			}
 		}
 	}
 }
 
 void CollisionSystem::Register(ICollidable& collidable)
 {
-	assert(std::find(_colliders.begin(), _colliders.end(), &collidable) == _colliders.end());
-	_colliders.push_back(&collidable);
+	assert(std::ranges::find(_colliders, &collidable, &Entry::collidable) == _colliders.end());
+	_colliders.push_back({ &collidable, ++_nextId });
 }
+
 
 void CollisionSystem::Unregister(ICollidable& collidable)
 {
-	std::erase(_colliders, &collidable);
+	std::erase_if(_colliders, [&collidable](const Entry& e) { return e.collidable == &collidable; });
+}
+
+void CollisionSystem::AddNotification(const Side& target, const Side& other, CollisionState state)
+{
+	// 削除済みのコライダーは、ポインタを渡さない
+	const bool registered = std::ranges::find(_colliders, other.id, &Entry::id) != _colliders.end();
+	ColliderComponent* collider = registered ? other.collider : nullptr;
+
+	_notifications.push_back({ target.owner, { other.owner, collider, other.layer, state } });
 }
 
 bool CollisionSystem::CheckLayerMatch(const ICollidable& a, const ICollidable& b)
