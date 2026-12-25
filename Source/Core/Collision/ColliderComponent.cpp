@@ -5,10 +5,7 @@
 bool ColliderComponent::CanCollide() const
 {
     const GameObject* owner = GetGameObject();
-    if (owner == nullptr)
-        return false;
-
-    return IsActive() && owner->IsStarted() && owner->IsActive() && !owner->IsDestroyed();
+    return owner != nullptr && owner->IsRunnable() && IsRunnable();
 }
 
 Handle ColliderComponent::GetOwnerHandle() const

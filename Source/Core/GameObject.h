@@ -26,8 +26,11 @@ public:
 
 	void SetActive(bool isActive) { _isActive = isActive; }
 	bool IsActive() const { return _isActive; }
-
 	bool IsStarted() const { return _isStarted; }
+	bool IsRunnable() const { return _isStarted && _isActive && !_isDestroyed; }
+
+	void StartPendingComponents(); // コンポーネントの追加待ちを反映してStartする
+	void RemoveDestroyedComponents(); // コンポーネントの実際の破棄の処理
 
 	// 衝突検知したときに全コンポーネントに通知する
 	void NotifyCollision(const CollisionInfo& info);
@@ -59,7 +62,9 @@ public:
 		T* rawPtr = comp.get();
 
 		rawPtr->_gameObject = this;
-		_components.push_back(std::move(comp));
+		// Start後は追加待ちへ（走査中の_componentsを変えないため）
+		auto& list = _isStarted ? _addedComponents : _components;
+		list.push_back(std::move(comp));
 
 		// 所有者（gameObject）が確定した後に行う初期化
 		// スタティックキャストをするのは、OnAttachの誤呼び出しを防ぐためにProtectedにしておきたくて、
@@ -80,11 +85,21 @@ public:
 			}
 		}
 
+		for (auto& comp : _addedComponents)
+		{
+			if (T* casted = dynamic_cast<T*>(comp.get()))
+			{
+				return casted;
+			}
+		}
+
 		return nullptr;
 	}
 
 private:
 	std::vector<std::unique_ptr<Component>> _components;
+	// Start後に追加されてまだ反映していないコンポーネント
+	std::vector<std::unique_ptr<Component>> _addedComponents;
 	TransformComponent* _transform = nullptr;
 	Scene* _scene = nullptr;
 	GameObjectManager* _objectManager = nullptr;

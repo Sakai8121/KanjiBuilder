@@ -5,32 +5,125 @@
 #include "Core/EngineContext.h"
 #include "Core/Logger.h"
 #include "Core/Component.h"
+#include <functional>
 
 namespace
 {
-	class LogComponent : public Component
+	// StartとUpdateを初回のみログに出す
+	class LifecycleLogger : public Component
 	{
-		bool _logged = false;
-		void Start() override { Log::Info("Start\n"); }
+	public:
+		// 名前でどのテストのログかを区別する
+		explicit LifecycleLogger(std::string name, std::function<void()> onStart = {})
+			: _name(std::move(name)), _onStart(std::move(onStart)) {}
+
+	private:
+		std::string _name;
+		std::function<void()> _onStart;
+		bool _updated = false;
+
+		void Start() override 
+		{ 
+			Log::Info(_name + " Start");
+			if (_onStart) _onStart();
+		}
 		void Update(float) override
 		{
-			if (!_logged) Log::Info("Update\n");
-			_logged = true;
+			if (_updated) return;
+			Log::Info(_name + " Update");
+			_updated = true;
+		}
+		void OnDestroy() override { Log::Info(_name + " OnDestroy"); }
+	};
+
+	// 決まったフレームでテスト操作をする
+	class LifecycleTestRunner : public Component
+	{
+	public:
+		LifecycleTestRunner(GameObject* dummy, GameObject* host) : _dummy(dummy), _host(host) {}
+
+	private:
+		GameObject* _dummy; // 破棄してスロットを空ける用
+		GameObject* _host;  // 実行中にコンポーネントを追加される用
+		LifecycleLogger* _inactiveLogger = nullptr;
+		int _frame = 0;
+
+		void Update(float) override
+		{
+			switch (++_frame)
+			{
+				// テストA：再利用スロットでもStartが先
+			case 1:
+				_dummy->Destroy();
+				break;
+			case 3:
+				GetScene()->SpawnGameObject()->AddComponent<LifecycleLogger>("A");
+				break;
+
+				// テストB：非アクティブで追加し、後で有効化
+			case 10:
+				_inactiveLogger = _host->AddComponent<LifecycleLogger>("B");
+				_inactiveLogger->SetActive(false);
+				Log::Info("B added (inactive)");
+				break;
+			case 15:
+				Log::Info("B activate");
+				_inactiveLogger->SetActive(true);
+				break;
+
+				// テストC：アクティブのまま実行中に追加
+			case 20:
+				Log::Info("C add");
+				_host->AddComponent<LifecycleLogger>("C");
+				break;
+			}
 		}
 	};
 
-	class TestSpawner : public Component
+	class DestroyTestRunner : public Component
 	{
 	public:
-		explicit TestSpawner(GameObject* dummy) : _dummy(dummy) {}
+		explicit DestroyTestRunner(GameObject* host) : _host(host) {}
+
 	private:
-		GameObject* _dummy;
+		GameObject* _host;
+		LifecycleLogger* _target = nullptr; // 後で削除する対象
 		int _frame = 0;
+
 		void Update(float) override
 		{
-			++_frame;
-			if (_frame == 1) _dummy->Destroy();   // 場所を空ける
-			if (_frame == 3) GetScene()->SpawnGameObject()->AddComponent<LogComponent>(); // 再利用
+			switch (++_frame)
+			{
+				// D：Start済みを削除
+			case 30: _target = _host->AddComponent<LifecycleLogger>("D"); break;
+			case 33:
+				Log::Info("D destroy");
+				_target->Destroy();
+				_target = nullptr;
+				break;
+
+				// E：Start前に削除
+			case 40: _host->AddComponent<LifecycleLogger>("E")->Destroy(); break;
+
+				// F：StartでGを削除
+			case 50:
+				_host->AddComponent<LifecycleLogger>("F", [this] { _target->Destroy(); });
+				_target = _host->AddComponent<LifecycleLogger>("G");
+				break;
+
+				// Transformは削除できない
+			case 60: _host->GetTransform()->Destroy(); break;
+
+				// H：コンポーネントとオブジェクトを同時に削除
+			case 70: _target = _host->AddComponent<LifecycleLogger>("H"); break;
+			case 73:
+				Log::Info("H and host destroy");
+				_target->Destroy();
+				_host->Destroy();
+				_target = nullptr;
+				_host = nullptr;
+				break;
+			}
 		}
 	};
 }
@@ -68,8 +161,12 @@ void TestScene::OnStart()
 
 	GetContext().eventBus.Publish(TestEvent{ 42 });
 
-	// スタートとアップデートの順序テスト
-	auto* spawner = SpawnGameObject();
+	// ライフサイクルのテスト（runnerはdummyより先に生成する）
+	auto* runner = SpawnGameObject();
 	auto* dummy = SpawnGameObject();
-	spawner->AddComponent<TestSpawner>(dummy);
+	auto* host = SpawnGameObject();
+	runner->AddComponent<LifecycleTestRunner>(dummy, host);
+
+	auto* destroyHost = SpawnGameObject();
+	SpawnGameObject()->AddComponent<DestroyTestRunner>(destroyHost);
 }

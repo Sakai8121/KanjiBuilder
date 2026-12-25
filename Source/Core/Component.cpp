@@ -13,7 +13,12 @@ bool Component::IsActive() const
 
 void Component::Destroy()
 {
-	OnDestroy();
+	// Transformは必須なので削除させない（_transformが無効になるため）
+	if (_gameObject != nullptr && this == _gameObject->GetTransform())
+	{
+		return;
+	}
+	_isDestroyed = true; // 実際の削除はProcessGCで行う
 }
 
 Scene* Component::GetScene() const

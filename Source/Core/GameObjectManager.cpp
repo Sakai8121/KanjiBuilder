@@ -53,6 +53,16 @@ void GameObjectManager::UpdateAll(float deltaTime)
 
 	// Indexでアクセスるのはvectorの再確保対策
 	const size_t count = _slots.size();
+
+	// コンポーネントの追加分を反映してから、Updateを始める
+	for (size_t i = 0; i < count; ++i)
+	{
+		if (_slots[i].gameObject)
+		{
+			_slots[i].gameObject->StartPendingComponents();
+		}
+	}
+	
 	for (size_t i = 0; i < count; ++i)
 	{
 		if (_slots[i].gameObject)
@@ -65,6 +75,12 @@ void GameObjectManager::UpdateAll(float deltaTime)
 
 void GameObjectManager::ProcessGC()
 {
+	// コンポーネントの破棄チェックを先に行う
+	for (size_t i = 0; i < _slots.size(); ++i)
+	{
+		if (_slots[i].gameObject) _slots[i].gameObject->RemoveDestroyedComponents();
+	}
+
 	if (_pendingDestroys.empty()) return;
 
 	// OnDestroy の実行（キューの末尾に連鎖追加されてもインデックス走査ならそのまま処理できる）
