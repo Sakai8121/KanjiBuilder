@@ -13,7 +13,7 @@ bool Application::Initialize()
 	SetFullScreenResolutionMode(DX_FSRESOLUTIONMODE_DESKTOP);	//フルスクリーン時にデスクトップ解像度を基準にする
 	SetWindowText("Kanji Builder");				//ウィンドウタイトルを付ける
 	ChangeWindowMode(TRUE);						//ウィンドウモードに変更
-	SetWaitVSyncFlag(FALSE);					//垂直同期を設定
+	SetWaitVSyncFlag(TRUE);					    //垂直同期を設定
 	SetWindowSizeExtendRate(1.0);				//ウィンドウサイズを変更したい時はここに倍率を指定する
 	
 	// ゲーム画面の設定
