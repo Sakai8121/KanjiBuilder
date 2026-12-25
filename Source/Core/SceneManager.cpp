@@ -1,6 +1,11 @@
 ﻿#include "Core/SceneManager.h"
 #include "Core/Logger.h"
 
+SceneManager::~SceneManager()
+{
+	while (!_stackScenes.empty()) PopScene();
+}
+
 void SceneManager::RequestPush(std::unique_ptr<Scene> scene, const std::source_location& location)
 {
 	RegisterPendingAction(SceneAction::Push, std::move(scene), location);
@@ -47,10 +52,11 @@ void SceneManager::ApplyPendingAction()
 		_stackScenes.back()->Start(*_context);
 		break;
 	case SceneAction::Pop:
-		if (!_stackScenes.empty()) _stackScenes.pop_back();
+		if (!_stackScenes.empty()) PopScene();
 		break;
 	case SceneAction::Change:
-		_stackScenes.clear();
+		while (!_stackScenes.empty()) PopScene();
+
 		_stackScenes.push_back(std::move(scene));
 		_stackScenes.back()->Start(*_context);
 		break;
@@ -87,4 +93,10 @@ void SceneManager::ProcessGC()
 	{
 		_stackScenes.back()->ProcessGC();
 	}
+}
+
+void SceneManager::PopScene()
+{
+	_stackScenes.back()->Shutdown();
+	_stackScenes.pop_back();
 }

@@ -2,9 +2,13 @@
 #include "Core/Scene.h"
 #include "Core/GameObject.h"
 #include <memory>
+#include <cassert>
 
 GameObject* GameObjectManager::Create(Scene* scene)
 {
+	// assert: 条件がfalseならDebug実行で停止する。&& の後の文字列は説明の表示用
+	assert(!_isProcessingGC && "OnDestroy内でGameObjectを生成しないでください");
+
 	unsigned int index;
 	if (!_freeIndices.empty())
 	{
@@ -75,6 +79,8 @@ void GameObjectManager::UpdateAll(float deltaTime)
 
 void GameObjectManager::ProcessGC()
 {
+	_isProcessingGC = true;
+
 	// コンポーネントの破棄チェックを先に行う
 	for (size_t i = 0; i < _slots.size(); ++i)
 	{
@@ -99,6 +105,8 @@ void GameObjectManager::ProcessGC()
 	}
 
 	_pendingDestroys.clear();
+
+	_isProcessingGC = false;
 }
 
 void GameObjectManager::ProcessPendingStarts()
@@ -134,6 +142,18 @@ void GameObjectManager::ProcessPendingStarts()
 		// 残っているのが「非アクティブで持ち越した要素」だけなら無限ループ防止のため抜ける
 		if (!startedAny) break;
 	}
+}
+
+void GameObjectManager::DestroyAll()
+{
+	for (size_t i = 0; i < _slots.size(); i++)
+	{
+		if (_slots[i].gameObject)
+		{
+			_slots[i].gameObject->Destroy(); // 破棄の予約だけ
+		}
+	}
+	ProcessGC(); // 実際の破棄の処理
 }
 
 void GameObjectManager::RegisterDestroy(const Handle& handle)

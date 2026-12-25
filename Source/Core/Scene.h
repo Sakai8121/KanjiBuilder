@@ -23,6 +23,7 @@ public:
 	}
 	void Draw() { _renderSystem.Render(); }
 	void ProcessGC() { _objectManager.ProcessGC(); }
+	void Shutdown(); // 破棄する前に呼ぶ
 
 	// 派生シーンやコンポーネントからオブジェクトを生成する唯一の窓口
 	GameObject* SpawnGameObject();

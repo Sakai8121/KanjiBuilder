@@ -13,7 +13,7 @@ class SceneManager final
 {
 public:
 	SceneManager() = default;
-	~SceneManager() = default;
+	~SceneManager();
 	SceneManager(const SceneManager&) = delete;
 	SceneManager& operator=(const SceneManager&) = delete;
 	SceneManager(SceneManager&&) = delete;
@@ -38,12 +38,15 @@ private:
 	SceneAction _pendingAction = SceneAction::None;
 	std::unique_ptr<Scene> _pendingScene;
 
+	// GameEngineがEngineContextを保持しているから寿命の関係で生ポインタで問題ない
+	EngineContext* _context = nullptr;
+
 	// 実際のシーン遷移予約処理を全て引き受ける関数
 	void RegisterPendingAction(
 		SceneAction action,
 		std::unique_ptr<Scene> scene,
 		const std::source_location& location);
 
-	// GameEngineがEngineContextを保持しているから寿命の関係で生ポインタで問題ない
-	EngineContext* _context = nullptr;
+	// シーン破棄時の処理
+	void PopScene();
 };

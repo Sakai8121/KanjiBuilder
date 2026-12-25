@@ -12,6 +12,11 @@ void Scene::Start(EngineContext& context)
 	_objectManager.ProcessPendingStarts();
 }
 
+void Scene::Shutdown()
+{
+	_objectManager.DestroyAll();
+}
+
 GameObject* Scene::SpawnGameObject()
 {
 	return _objectManager.Create(this);

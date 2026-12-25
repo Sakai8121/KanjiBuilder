@@ -39,7 +39,8 @@ public:
 	// Start処理を未実行のオブジェクトキュー（シーン初期化以外の動的スポーンに対応するため）
 	void ProcessPendingStarts();
 
-	
+	// シーン破棄時に全ゲームオブジェクトのOnDestroyを呼ぶ処理
+	void DestroyAll();
 
 private:
 	// GameObject::Destroy()だけがRegisterDestroyを呼べるようにする
@@ -52,6 +53,12 @@ private:
 	std::vector<Handle> _pendingStarts;
 	// Detroy待ちのハンドル一覧（OnDestroy内でオブジェクトが破棄されても問題ないようにするためと最適化）
 	std::vector<Handle> _pendingDestroys;
+
+	// OnDestroyを実行中かどうかを表す
+	// シーン破棄中のOnDestroyで新しく生成したオブジェクトは、OnDestroyが呼ばれずに解放されてしまう恐れがあるため、
+	// OnDestoryで新しくオブジェクトを生成しないというプログラムの決まりを作る。ただ、ミスはあるため
+	// このフラグが立っている間 = OnDestory内でゲームオブジェクトを生成した場合はDebug実行で停止する仕組みにする
+	bool _isProcessingGC = false;
 
 	// GameObjectから破棄することを要求される（削除予約）
 	void RegisterDestroy(const Handle& handle);
