@@ -87,8 +87,6 @@ void GameObjectManager::ProcessGC()
 		if (_slots[i].gameObject) _slots[i].gameObject->RemoveDestroyedComponents();
 	}
 
-	if (_pendingDestroys.empty()) return;
-
 	// OnDestroy の実行（キューの末尾に連鎖追加されてもインデックス走査ならそのまま処理できる）
 	for (size_t i = 0; i < _pendingDestroys.size(); ++i)
 	{
