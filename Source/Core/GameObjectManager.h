@@ -29,8 +29,6 @@ public:
 
 	// Handleを使ってGameObjectを取得する
 	GameObject* Get(const Handle& handle) const;
-	// Handleを使ってGameObjectを削除する
-	void Remove(const Handle& handle);
 
 	// シーン内の全有効オブジェクトの更新
 	void UpdateAll(float deltaTime);
@@ -41,10 +39,11 @@ public:
 	// Start処理を未実行のオブジェクトキュー（シーン初期化以外の動的スポーンに対応するため）
 	void ProcessPendingStarts();
 
-	// GameObjectから破棄することを要求される
-	void RegisterDestroy(const Handle& handle);
+	
 
 private:
+	// GameObject::Destroy()だけがRegisterDestroyを呼べるようにする
+	friend class GameObject;
 
 	std::vector<Slot> _slots;
 	// 削除されて空いたスロットのインデックスを保持する配列
@@ -53,5 +52,9 @@ private:
 	std::vector<Handle> _pendingStarts;
 	// Detroy待ちのハンドル一覧（OnDestroy内でオブジェクトが破棄されても問題ないようにするためと最適化）
 	std::vector<Handle> _pendingDestroys;
-};
 
+	// GameObjectから破棄することを要求される（削除予約）
+	void RegisterDestroy(const Handle& handle);
+	// Handleを使ってGameObjectを削除する（実際の解放（ProcessGC専用））
+	void Remove(const Handle& handle);
+};
