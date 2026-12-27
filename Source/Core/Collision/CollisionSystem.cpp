@@ -75,7 +75,7 @@ void CollisionSystem::Update(const GameObjectManager& objectManager)
 	{
 		if (GameObject* target = objectManager.Get(item.targetObject))
 		{
-			if (target->IsActive() && !target->IsDestroyed())
+			if (target->IsActiveInHierarchy() && !target->IsDestroyed())
 				target->NotifyCollision(item.info);
 		}
 	}

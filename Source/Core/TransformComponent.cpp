@@ -1,4 +1,5 @@
 ﻿#include "Core/TransformComponent.h"
+#include "Core/GameObject.h"
 
 TransformComponent::~TransformComponent()
 {
@@ -80,7 +81,13 @@ void TransformComponent::LookAt(const Vector2& targetWorldPos)
 
 void TransformComponent::SetParent(TransformComponent* newParent)
 {
-	if (_parent == newParent || newParent == this) return;
+	if (_parent == newParent) return;
+
+	// 自分自身や子孫を親にすると循環するので拒否する
+	for (auto* p = newParent; p != nullptr; p = p->_parent)
+	{
+		if (p == this) return;
+	}
 
 	if (_parent != nullptr)
 	{
@@ -92,6 +99,12 @@ void TransformComponent::SetParent(TransformComponent* newParent)
 	if (_parent != nullptr)
 	{
 		_parent->_children.push_back(this);
+	}
+
+	// 削除予約済みの親に付けたら、一緒に削除する
+	if (_parent != nullptr && _parent->GetGameObject()->IsDestroyed())
+	{
+		GetGameObject()->Destroy();
 	}
 }
 

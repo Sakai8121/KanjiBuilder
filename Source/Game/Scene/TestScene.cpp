@@ -138,6 +138,32 @@ namespace
 			Log::Info(std::to_string(time.deltaTime / time.unscaledDeltaTime));
 		}
 	};
+
+	class HierarchyTestRunner : public Component
+	{
+	public:
+		explicit HierarchyTestRunner(GameObject* parent) : _parent(parent) {}
+	private:
+		GameObject* _parent;
+		int _frame = 0;
+
+		void Update(const FrameTime&) override
+		{
+			switch (++_frame)
+			{
+			case 90: 
+				Log::Info("P activate"); 
+				_parent->SetActive(true); 
+				break;
+
+			case 100: 
+				Log::Info("P destroy");  
+				_parent->Destroy(); 
+				_parent = nullptr; 
+				break;
+			}
+		}
+	};
 }
 
 void TestScene::OnStart()
@@ -187,4 +213,14 @@ void TestScene::OnStart()
 	auto* timeObj = SpawnGameObject();
 	timeObj->SetLocalTimeScale(0.25f);
 	timeObj->AddComponent<TimeLogger>();
+
+	// Transformの親子が連動して削除されることのテスト
+	auto* p = SpawnGameObject();
+	auto* c = SpawnGameObject();
+	c->GetTransform()->SetParent(p->GetTransform());
+	p->GetTransform()->SetParent(c->GetTransform()); // 循環：無視される
+	p->AddComponent<LifecycleLogger>("P");
+	c->AddComponent<LifecycleLogger>("C");
+	p->SetActive(false);
+	SpawnGameObject()->AddComponent<HierarchyTestRunner>(p);
 }

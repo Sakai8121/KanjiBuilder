@@ -125,7 +125,7 @@ void GameObjectManager::ProcessPendingStarts()
 			// Handle 経由で取得するため、Start前に破棄されていても nullptr になり安全
 			if (GameObject* obj = Get(handle))
 			{
-				if (obj->IsActive())
+				if (obj->IsActiveInHierarchy())
 				{
 					obj->Start();
 					startedAny = true;

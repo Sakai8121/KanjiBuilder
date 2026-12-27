@@ -27,7 +27,8 @@ public:
 	void SetActive(bool isActive) { _isActive = isActive; }
 	bool IsActive() const { return _isActive; }
 	bool IsStarted() const { return _isStarted; }
-	bool IsRunnable() const { return _isStarted && _isActive && !_isDestroyed; }
+	bool IsActiveInHierarchy() const; // 親もすべて有効ならtrue
+	bool IsRunnable() const { return _isStarted && IsActiveInHierarchy() && !_isDestroyed; }
 
 	void StartPendingComponents(); // コンポーネントの追加待ちを反映してStartする
 	void RemoveDestroyedComponents(); // コンポーネントの実際の破棄の処理

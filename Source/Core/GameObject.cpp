@@ -5,7 +5,7 @@
 
 void GameObject::Start()
 {
-	if (_isStarted || !_isActive || _isDestroyed) return;
+	if (_isStarted || !IsActiveInHierarchy() || _isDestroyed) return;
 	_isStarted = true;
 	StartPendingComponents();
 }
@@ -24,6 +24,15 @@ void GameObject::Update(const FrameTime& time)
 			comp->Update(localTime);
 		}
 	}
+}
+
+bool GameObject::IsActiveInHierarchy() const
+{
+	if (!_isActive) return false;
+
+	const TransformComponent* parent = _transform->GetParent();
+	// 親がなければtrue。あれば親に聞く（再帰）
+	return parent == nullptr || parent->GetGameObject()->IsActiveInHierarchy();
 }
 
 void GameObject::StartPendingComponents()
@@ -103,5 +112,11 @@ void GameObject::OnDestroy()
 	for (auto& comp : _addedComponents)
 	{
 		comp->OnDestroy();
+	}
+
+	// 子のDestroyが、さらに孫を削除する
+	for (TransformComponent* child : _transform->GetChildren())
+	{
+		child->GetGameObject()->Destroy();
 	}
 }
