@@ -1,6 +1,7 @@
 ﻿#include "Core/GameObjectManager.h"
 #include "Core/Scene.h"
 #include "Core/GameObject.h"
+#include "Core/FrameTime.h"
 #include <memory>
 #include <cassert>
 
@@ -50,7 +51,7 @@ void GameObjectManager::Remove(const Handle& handle)
 	}
 }
 
-void GameObjectManager::UpdateAll(float deltaTime)
+void GameObjectManager::UpdateAll(const FrameTime& time)
 {
 	// Updateを回す前に未スタートのオブジェクトを確実にStartさせる
 	ProcessPendingStarts();
@@ -72,7 +73,7 @@ void GameObjectManager::UpdateAll(float deltaTime)
 		if (_slots[i].gameObject)
 		{
 			// IsActive()判定はUpdate関数内で実行されている
-			_slots[i].gameObject->Update(deltaTime);
+			_slots[i].gameObject->Update(time);
 		}
 	}
 }

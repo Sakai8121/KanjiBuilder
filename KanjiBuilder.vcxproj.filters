@@ -224,5 +224,8 @@
     <ClInclude Include="Source\Game\Scene\TestScene.h">
       <Filter>ヘッダー ファイル\Game\Scene</Filter>
     </ClInclude>
+    <ClInclude Include="Source\Core\FrameTime.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

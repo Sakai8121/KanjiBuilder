@@ -5,6 +5,7 @@
 #include "Core/EngineContext.h"
 #include "Core/Logger.h"
 #include "Core/Component.h"
+#include "Core/FrameTime.h"
 #include <functional>
 
 namespace
@@ -27,7 +28,7 @@ namespace
 			Log::Info(_name + " Start");
 			if (_onStart) _onStart();
 		}
-		void Update(float) override
+		void Update(const FrameTime&) override
 		{
 			if (_updated) return;
 			Log::Info(_name + " Update");
@@ -48,7 +49,7 @@ namespace
 		LifecycleLogger* _inactiveLogger = nullptr;
 		int _frame = 0;
 
-		void Update(float) override
+		void Update(const FrameTime&) override
 		{
 			switch (++_frame)
 			{
@@ -90,7 +91,7 @@ namespace
 		LifecycleLogger* _target = nullptr; // 後で削除する対象
 		int _frame = 0;
 
-		void Update(float) override
+		void Update(const FrameTime&) override
 		{
 			switch (++_frame)
 			{
@@ -124,6 +125,17 @@ namespace
 				_host = nullptr;
 				break;
 			}
+		}
+	};
+
+	class TimeLogger : public Component
+	{
+		bool _logged = false;
+		void Update(const FrameTime& time) override
+		{
+			if (_logged) return;
+			_logged = true;
+			Log::Info(std::to_string(time.deltaTime / time.unscaledDeltaTime));
 		}
 	};
 }
@@ -169,4 +181,10 @@ void TestScene::OnStart()
 
 	auto* destroyHost = SpawnGameObject();
 	SpawnGameObject()->AddComponent<DestroyTestRunner>(destroyHost);
+
+	// タイムスケールのテスト
+	SetTimeScale(2.0f);
+	auto* timeObj = SpawnGameObject();
+	timeObj->SetLocalTimeScale(0.25f);
+	timeObj->AddComponent<TimeLogger>();
 }

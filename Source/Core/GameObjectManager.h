@@ -5,6 +5,7 @@
 
 class GameObject;
 class Scene;
+struct FrameTime;
 
 class GameObjectManager final
 {
@@ -31,7 +32,7 @@ public:
 	GameObject* Get(const Handle& handle) const;
 
 	// シーン内の全有効オブジェクトの更新
-	void UpdateAll(float deltaTime);
+	void UpdateAll(const FrameTime& time);
 
 	// 破棄フラグが立ったオブジェクトの遅延破棄（GC）
 	void ProcessGC();

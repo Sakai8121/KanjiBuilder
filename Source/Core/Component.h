@@ -3,6 +3,7 @@
 class GameObject;
 class Scene;
 struct CollisionInfo;
+struct FrameTime;
 
 class Component
 {
@@ -31,7 +32,7 @@ public:
 
 protected:
 	virtual void Start() {};
-	virtual void Update(float deltaTime) {};
+	virtual void Update(const FrameTime& time) {};
 	virtual void OnDestroy() {};
 	// ゲームオブジェクトにアタッチされた直後に所有者（GameObjectやScene）
 	// にアクセスできる状態で初期セットアップを行うため。

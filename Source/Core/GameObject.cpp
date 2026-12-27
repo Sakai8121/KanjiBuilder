@@ -1,6 +1,7 @@
 ﻿#include "Core/GameObject.h"
 #include "Core/Scene.h"
 #include "Core/GameObjectManager.h"
+#include "Core/FrameTime.h"
 
 void GameObject::Start()
 {
@@ -9,16 +10,18 @@ void GameObject::Start()
 	StartPendingComponents();
 }
 
-void GameObject::Update(float deltaTime)
+void GameObject::Update(const FrameTime& time)
 {
 	if (!IsRunnable()) return;
 
-	float scaleDt = deltaTime * _localTimeScale;
+	// ローカル倍率はdeltaTimeにだけ掛ける
+	const FrameTime localTime{ time.deltaTime * _localTimeScale, time.unscaledDeltaTime };
+
 	for (auto& comp : _components)
 	{
 		if (comp->IsRunnable())
 		{
-			comp->Update(scaleDt);
+			comp->Update(localTime);
 		}
 	}
 }

@@ -19,7 +19,7 @@ void GameEngine::Loop()
         ClearDrawScreen();
 
         // --- ゲーム更新・描画処理 ---
-        _sceneManager.Update(_time.GetUnscaledDeltaTime());
+        _sceneManager.Update(_time.GetDeltaTime());
         _sceneManager.ProcessGC(); // Update内でGameObjectの破棄は行わない。ProcessGCで遅延破棄する
         _sceneManager.Draw(); // 新しい状態での描画
 

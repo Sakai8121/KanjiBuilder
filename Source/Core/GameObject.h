@@ -21,7 +21,7 @@ public:
 	~GameObject() = default;
 
 	void Start();
-	void Update(float deltaTime);
+	void Update(const FrameTime& time);
 	Handle GetHandle() const { return _handle; }
 
 	void SetActive(bool isActive) { _isActive = isActive; }
