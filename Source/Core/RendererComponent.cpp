@@ -5,7 +5,8 @@
 
 bool RendererComponent::IsRenderableActive() const
 {
-	return GetGameObject() != nullptr && GetGameObject()->IsActive() && IsActive();
+	const GameObject* owner = GetGameObject();
+	return owner != nullptr && owner->IsRunnable() && IsRunnable();
 }
 
 RenderLayer RendererComponent::GetRenderLayer() const

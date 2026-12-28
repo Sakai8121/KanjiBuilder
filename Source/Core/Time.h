@@ -4,8 +4,8 @@
 class Time
 {
 public:
-	static Time& GetInstance();
-
+	Time() = default;
+	~Time() = default;
 	Time(const Time&) = delete;
 	Time& operator=(const Time&) = delete;
 	Time(Time&&) = delete;
@@ -13,20 +13,11 @@ public:
 
 	void Update();
 	void Reset();
-	float GetDeltaTime() const { return _unscaledDeltaTime * _timeScale; }
-	float GetUnscaledDeltaTime() const { return _unscaledDeltaTime; }
+	float GetDeltaTime() const { return _deltaTime; }
 	float GetTotalTime() const { return _totalTime; }
-
-	void SetTimeScale(float timeScale) { _timeScale = timeScale; }
-	float GetTimeScale() const { return _timeScale; }
-
 private:
-	Time() = default;
-	~Time() = default;
-
 	LONGLONG _prevCount = 0;
-	float _unscaledDeltaTime = 0.0f;
-	float _timeScale = 1.0f;
+	float _deltaTime = 0.0f;
 	float _totalTime = 0.0f;
 };
 

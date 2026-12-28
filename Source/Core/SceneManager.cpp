@@ -1,18 +1,9 @@
 ﻿#include "Core/SceneManager.h"
-#include "Game/Scene/GameScene.h"
 #include "Core/Logger.h"
 
-SceneManager& SceneManager::GetInstance()
+SceneManager::~SceneManager()
 {
-	static SceneManager instance;
-	return instance;
-}
-
-void SceneManager::Init()
-{
-	// 最初のシーンはとりあえずGameScene
-	_stackScenes.push_back(std::make_unique<GameScene>());
-	_stackScenes.back()->Start();
+	while (!_stackScenes.empty()) PopScene();
 }
 
 void SceneManager::RequestPush(std::unique_ptr<Scene> scene, const std::source_location& location)
@@ -48,25 +39,36 @@ void SceneManager::RegisterPendingAction(
 
 void SceneManager::ApplyPendingAction()
 {
-	if (_pendingAction == SceneAction::None) return;
+	// 先に退避する（OnStart内の次の要求を受け付けるため）
+	const SceneAction action = std::exchange(_pendingAction, SceneAction::None);
+	std::unique_ptr<Scene> scene = std::move(_pendingScene);
 
-	switch (_pendingAction)
+	switch (action)
 	{
+	case SceneAction::None:
+		break;
 	case SceneAction::Push:
-		_stackScenes.push_back(std::move(_pendingScene));
-		_stackScenes.back()->Start();
+		_stackScenes.push_back(std::move(scene));
+		_stackScenes.back()->Start(*_context);
 		break;
 	case SceneAction::Pop:
-		if (!_stackScenes.empty()) _stackScenes.pop_back();
+		if (!_stackScenes.empty()) PopScene();
 		break;
 	case SceneAction::Change:
-		_stackScenes.clear();
-		_stackScenes.push_back(std::move(_pendingScene));
-		_stackScenes.back()->Start();
+		while (!_stackScenes.empty()) PopScene();
+
+		_stackScenes.push_back(std::move(scene));
+		_stackScenes.back()->Start(*_context);
 		break;
 	}
+}
 
-	_pendingAction = SceneAction::None;
+void SceneManager::Init(EngineContext& context, std::unique_ptr<Scene> firstScene)
+{
+	_context = &context;
+
+	_stackScenes.push_back(std::move(firstScene));
+	_stackScenes.back()->Start(context);
 }
 
 void SceneManager::Update(float frameDt)
@@ -91,4 +93,10 @@ void SceneManager::ProcessGC()
 	{
 		_stackScenes.back()->ProcessGC();
 	}
+}
+
+void SceneManager::PopScene()
+{
+	_stackScenes.back()->Shutdown();
+	_stackScenes.pop_back();
 }

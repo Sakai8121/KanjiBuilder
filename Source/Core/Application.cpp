@@ -2,6 +2,7 @@
 #include <Dxlib.h>
 #include "Core/GameEngine.h"
 #include "Core/GameConfig.h"
+#include "Core/Scene.h"
 
 bool Application::Initialize()
 {
@@ -12,7 +13,7 @@ bool Application::Initialize()
 	SetFullScreenResolutionMode(DX_FSRESOLUTIONMODE_DESKTOP);	//フルスクリーン時にデスクトップ解像度を基準にする
 	SetWindowText("Kanji Builder");				//ウィンドウタイトルを付ける
 	ChangeWindowMode(TRUE);						//ウィンドウモードに変更
-	SetWaitVSyncFlag(FALSE);					//垂直同期を設定
+	SetWaitVSyncFlag(TRUE);					    //垂直同期を設定
 	SetWindowSizeExtendRate(1.0);				//ウィンドウサイズを変更したい時はここに倍率を指定する
 	
 	// ゲーム画面の設定
@@ -35,11 +36,11 @@ bool Application::Initialize()
 	return true;
 }
 
-void Application::Run()
+void Application::Run(std::unique_ptr<Scene> firstScene)
 {
 	// engineをRun()の中で定義することで、Run()を抜けるときに自動的にリソースが解放される。
 	// その後、Finalize()でDxLib_End()を呼ぶという流れにすることで、DxLib_End()の前にGameEngineのリソースが安全に解放されるようにする。
-	GameEngine engine;
+	GameEngine engine(std::move(firstScene));
 	engine.Loop();
 }
 

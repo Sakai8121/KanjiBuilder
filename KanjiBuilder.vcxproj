@@ -26,8 +26,7 @@
     <ClCompile Include="Source\Core\Collision\CollisionSystem.cpp" />
     <ClCompile Include="Source\Core\Color.cpp" />
     <ClCompile Include="Source\Core\Component.cpp" />
-    <ClCompile Include="Source\Core\Event.cpp" />
-    <ClCompile Include="Source\Core\EventBus.cpp" />
+    <ClCompile Include="Source\Core\EngineContext.cpp" />
     <ClCompile Include="Source\Core\GameConfig.cpp" />
     <ClCompile Include="Source\Core\GameObject.cpp" />
     <ClCompile Include="Source\Core\GameEngine.cpp" />
@@ -43,11 +42,10 @@
     <ClCompile Include="Source\Core\Scene.cpp" />
     <ClCompile Include="Source\Core\SceneManager.cpp" />
     <ClCompile Include="Source\Core\GameObjectManager.cpp" />
-    <ClCompile Include="Source\Core\Subscription.cpp" />
     <ClCompile Include="Source\Core\Time.cpp" />
     <ClCompile Include="Source\Core\TransformComponent.cpp" />
     <ClCompile Include="Source\Game\Scene\GameScene.cpp" />
-    <ClCompile Include="Source\Game\TestDrawComponent.cpp" />
+    <ClCompile Include="Source\Game\Scene\TestScene.cpp" />
     <ClCompile Include="Source\main.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -58,14 +56,16 @@
     <ClInclude Include="Source\Core\Collision\CollisionSystem.h" />
     <ClInclude Include="Source\Core\Color.h" />
     <ClInclude Include="Source\Core\Component.h" />
-    <ClInclude Include="Source\Core\Event.h" />
+    <ClInclude Include="Source\Core\EngineContext.h" />
     <ClInclude Include="Source\Core\EventBus.h" />
+    <ClInclude Include="Source\Core\FrameTime.h" />
     <ClInclude Include="Source\Core\GameConfig.h" />
     <ClInclude Include="Source\Core\GameObject.h" />
     <ClInclude Include="Source\Core\GameEngine.h" />
     <ClInclude Include="Source\Core\Handle.h" />
     <ClInclude Include="Source\Core\InputManager.h" />
     <ClInclude Include="Source\Core\Interface\ICollidable.h" />
+    <ClInclude Include="Source\Core\Interface\IDestroyQueue.h" />
     <ClInclude Include="Source\Core\Interface\IRenderable.h" />
     <ClInclude Include="Source\Core\Logger.h" />
     <ClInclude Include="Source\Core\Math.h" />
@@ -79,8 +79,7 @@
     <ClInclude Include="Source\Core\TransformComponent.h" />
     <ClInclude Include="Source\Core\Vector2.h" />
     <ClInclude Include="Source\Game\Scene\GameScene.h" />
-    <ClInclude Include="Source\Game\TestDrawComponent.h" />
-    <ClInclude Include="Subscription.h" />
+    <ClInclude Include="Source\Game\Scene\TestScene.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>

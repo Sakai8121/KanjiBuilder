@@ -2,11 +2,13 @@
 #include <vector>
 #include <memory>
 #include "Core/Handle.h"
+#include "Core/Interface/IDestroyQueue.h"
 
 class GameObject;
 class Scene;
+struct FrameTime;
 
-class GameObjectManager final
+class GameObjectManager final : private IDestroyQueue
 {
 	struct Slot
 	{
@@ -29,11 +31,9 @@ public:
 
 	// Handleを使ってGameObjectを取得する
 	GameObject* Get(const Handle& handle) const;
-	// Handleを使ってGameObjectを削除する
-	void Remove(const Handle& handle);
 
 	// シーン内の全有効オブジェクトの更新
-	void UpdateAll(float deltaTime);
+	void UpdateAll(const FrameTime& time);
 
 	// 破棄フラグが立ったオブジェクトの遅延破棄（GC）
 	void ProcessGC();
@@ -41,11 +41,10 @@ public:
 	// Start処理を未実行のオブジェクトキュー（シーン初期化以外の動的スポーンに対応するため）
 	void ProcessPendingStarts();
 
-	// GameObjectから破棄することを要求される
-	void RegisterDestroy(const Handle& handle);
+	// シーン破棄時に全ゲームオブジェクトのOnDestroyを呼ぶ処理
+	void DestroyAll();
 
 private:
-
 	std::vector<Slot> _slots;
 	// 削除されて空いたスロットのインデックスを保持する配列
 	std::vector<unsigned int> _freeIndices;
@@ -53,5 +52,19 @@ private:
 	std::vector<Handle> _pendingStarts;
 	// Detroy待ちのハンドル一覧（OnDestroy内でオブジェクトが破棄されても問題ないようにするためと最適化）
 	std::vector<Handle> _pendingDestroys;
-};
 
+	// OnDestroyを実行中かどうかを表す
+	// シーン破棄中のOnDestroyで新しく生成したオブジェクトは、OnDestroyが呼ばれずに解放されてしまう恐れがあるため、
+	// OnDestoryで新しくオブジェクトを生成しないというプログラムの決まりを作る。ただ、ミスはあるため
+	// このフラグが立っている間 = OnDestory内でゲームオブジェクトを生成した場合はDebug実行で停止する仕組みにする
+	bool _isProcessingGC = false;
+
+	IDestroyQueue& _iDestroyQueue = *this; // これをGameObjectに渡す
+
+	// Handleを使ってGameObjectを削除する（実際の解放（ProcessGC専用））
+	void Remove(const Handle& handle);
+
+	// GameObjectから破棄することを要求される（削除予約）
+	// IDestroyQueue を介して継承
+	void RegisterDestroy(const Handle& handle) override;
+};

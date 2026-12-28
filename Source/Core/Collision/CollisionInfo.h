@@ -43,13 +43,12 @@ struct CircleShape
 
 using ColliderShape = std::variant<CircleShape>;
 
-// 将来のステートフル判定（Enter / Stay / Exit）用予約
-// とりあえずEnterのみ
+// 接触判定の状態
 enum class CollisionState
 {
 	Enter,
-	//Stay,
-	//Exit
+	Stay,
+	Exit
 };
 
 // コンポーネントへ通知される衝突情報

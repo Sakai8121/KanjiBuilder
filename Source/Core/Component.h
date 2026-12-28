@@ -3,6 +3,7 @@
 class GameObject;
 class Scene;
 struct CollisionInfo;
+struct FrameTime;
 
 class Component
 {
@@ -21,13 +22,17 @@ public:
 
 	void SetActive(bool isActive);
 	bool IsActive() const;
+	bool IsStarted() const { return _isStarted; }
+	bool IsDestroyed() const { return _isDestroyed; }
+	// 更新や衝突の対象にしてよい状態か
+	bool IsRunnable() const { return _isActive && _isStarted && !_isDestroyed; }
 	void Destroy();
 
 	GameObject* GetGameObject() const { return _gameObject; };
 
 protected:
 	virtual void Start() {};
-	virtual void Update(float deltaTime) {};
+	virtual void Update(const FrameTime& time) {};
 	virtual void OnDestroy() {};
 	// ゲームオブジェクトにアタッチされた直後に所有者（GameObjectやScene）
 	// にアクセスできる状態で初期セットアップを行うため。
@@ -44,4 +49,6 @@ protected:
 private:
 	GameObject* _gameObject = nullptr;
 	bool _isActive = true;
+	bool _isStarted = false;
+	bool _isDestroyed = false; // 削除予約済みかどうか
 };

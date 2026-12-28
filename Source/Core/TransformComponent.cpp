@@ -1,4 +1,5 @@
 ﻿#include "Core/TransformComponent.h"
+#include "Core/GameObject.h"
 
 TransformComponent::~TransformComponent()
 {
@@ -13,7 +14,9 @@ TransformComponent::~TransformComponent()
 	{
 		if (child != nullptr)
 		{
-			child->SetParent(nullptr);
+			// SetParent(nullptr)をすると、
+			// _childrenが変更されることでイテレータが無効化されて未定義動作につながる
+			child->_parent = nullptr;
 		}
 	}
 	_children.clear();
@@ -53,7 +56,9 @@ float TransformComponent::GetWorldRotation() const
 Vector2 TransformComponent::GetWorldScale() const
 {
 	if (_parent == nullptr) return _localScale;
-	return _parent->GetWorldScale() + _localScale;
+
+	const Vector2 parentScale = _parent->GetWorldScale();
+	return { parentScale.x * _localScale.x, parentScale.y * _localScale.y };
 }
 
 void TransformComponent::LookAt(const Vector2& targetWorldPos)
@@ -76,7 +81,13 @@ void TransformComponent::LookAt(const Vector2& targetWorldPos)
 
 void TransformComponent::SetParent(TransformComponent* newParent)
 {
-	if (_parent == newParent || _parent == this) return;
+	if (_parent == newParent) return;
+
+	// 自分自身や子孫を親にすると循環するので拒否する
+	for (auto* p = newParent; p != nullptr; p = p->_parent)
+	{
+		if (p == this) return;
+	}
 
 	if (_parent != nullptr)
 	{
@@ -88,6 +99,12 @@ void TransformComponent::SetParent(TransformComponent* newParent)
 	if (_parent != nullptr)
 	{
 		_parent->_children.push_back(this);
+	}
+
+	// 削除予約済みの親に付けたら、一緒に削除する
+	if (_parent != nullptr && _parent->GetGameObject()->IsDestroyed())
+	{
+		GetGameObject()->Destroy();
 	}
 }
 

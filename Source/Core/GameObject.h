@@ -3,6 +3,7 @@
 #include "Core/Component.h"
 #include "Core/Handle.h"
 #include "Core/TransformComponent.h"
+#include "Core/Interface/IDestroyQueue.h"
 #include <vector>
 #include <memory>
 #include <utility>
@@ -13,19 +14,25 @@ class GameObjectManager;
 class GameObject final
 {
 public:
-	GameObject(Handle handle, Scene* scene, GameObjectManager* gameObjectManager) : 
-		_handle(handle), _scene(scene), _objectManager(gameObjectManager)
+	GameObject(Handle handle, Scene* scene, IDestroyQueue& iDestroyQueue) :
+		_handle(handle), _scene(scene), _iDestroyQueue(iDestroyQueue)
 	{
 		_transform = AddComponent<TransformComponent>();
 	}
 	~GameObject() = default;
 
 	void Start();
-	void Update(float deltaTime);
+	void Update(const FrameTime& time);
 	Handle GetHandle() const { return _handle; }
 
 	void SetActive(bool isActive) { _isActive = isActive; }
 	bool IsActive() const { return _isActive; }
+	bool IsStarted() const { return _isStarted; }
+	bool IsActiveInHierarchy() const; // 親もすべて有効ならtrue
+	bool IsRunnable() const { return _isStarted && IsActiveInHierarchy() && !_isDestroyed; }
+
+	void StartPendingComponents(); // コンポーネントの追加待ちを反映してStartする
+	void RemoveDestroyedComponents(); // コンポーネントの実際の破棄の処理
 
 	// 衝突検知したときに全コンポーネントに通知する
 	void NotifyCollision(const CollisionInfo& info);
@@ -57,9 +64,14 @@ public:
 		T* rawPtr = comp.get();
 
 		rawPtr->_gameObject = this;
-		_components.push_back(std::move(comp));
+		// Start後は追加待ちへ（走査中の_componentsを変えないため）
+		auto& list = _isStarted ? _addedComponents : _components;
+		list.push_back(std::move(comp));
 
-		rawPtr->OnAttach(); // 所有者（gameObject）が確定した後に行う初期化
+		// 所有者（gameObject）が確定した後に行う初期化
+		// スタティックキャストをするのは、OnAttachの誤呼び出しを防ぐためにProtectedにしておきたくて、
+		// Component基底だけがGameObjectのfriendクラスだから。
+		static_cast<Component*>(rawPtr)->OnAttach();
 		return rawPtr;
 	}
 
@@ -75,19 +87,31 @@ public:
 			}
 		}
 
+		for (auto& comp : _addedComponents)
+		{
+			if (T* casted = dynamic_cast<T*>(comp.get()))
+			{
+				return casted;
+			}
+		}
+
 		return nullptr;
 	}
 
 private:
 	std::vector<std::unique_ptr<Component>> _components;
+	// Start後に追加されてまだ反映していないコンポーネント
+	std::vector<std::unique_ptr<Component>> _addedComponents;
 	TransformComponent* _transform = nullptr;
 	Scene* _scene = nullptr;
-	GameObjectManager* _objectManager = nullptr;
+	IDestroyQueue& _iDestroyQueue;
 
 	// ゲームオブジェクトがアクティブかどうか
 	bool _isActive = true;	
 	// 遅延破棄用
 	bool _isDestroyed = false;
+	// Start前のUpdateを防ぐためのフラグ
+	bool _isStarted = false;
 
 	// 無効な状態があることに注意。デフォルト初期化は無効な状態で初期化される
 	Handle _handle;
