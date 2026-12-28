@@ -96,10 +96,7 @@ void GameObject::Destroy()
 	if (_isDestroyed) return;
 	_isDestroyed = true;
 
-	if (_objectManager != nullptr)
-	{
-		_objectManager->RegisterDestroy(_handle);
-	}
+	_iDestroyQueue.RegisterDestroy(_handle);
 }
 
 void GameObject::OnDestroy()

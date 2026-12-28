@@ -3,6 +3,7 @@
 #include "Core/Component.h"
 #include "Core/Handle.h"
 #include "Core/TransformComponent.h"
+#include "Core/Interface/IDestroyQueue.h"
 #include <vector>
 #include <memory>
 #include <utility>
@@ -13,8 +14,8 @@ class GameObjectManager;
 class GameObject final
 {
 public:
-	GameObject(Handle handle, Scene* scene, GameObjectManager* gameObjectManager) : 
-		_handle(handle), _scene(scene), _objectManager(gameObjectManager)
+	GameObject(Handle handle, Scene* scene, IDestroyQueue& iDestroyQueue) :
+		_handle(handle), _scene(scene), _iDestroyQueue(iDestroyQueue)
 	{
 		_transform = AddComponent<TransformComponent>();
 	}
@@ -103,7 +104,7 @@ private:
 	std::vector<std::unique_ptr<Component>> _addedComponents;
 	TransformComponent* _transform = nullptr;
 	Scene* _scene = nullptr;
-	GameObjectManager* _objectManager = nullptr;
+	IDestroyQueue& _iDestroyQueue;
 
 	// ゲームオブジェクトがアクティブかどうか
 	bool _isActive = true;	

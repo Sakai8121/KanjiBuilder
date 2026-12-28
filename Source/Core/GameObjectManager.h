@@ -2,12 +2,13 @@
 #include <vector>
 #include <memory>
 #include "Core/Handle.h"
+#include "Core/Interface/IDestroyQueue.h"
 
 class GameObject;
 class Scene;
 struct FrameTime;
 
-class GameObjectManager final
+class GameObjectManager final : private IDestroyQueue
 {
 	struct Slot
 	{
@@ -44,9 +45,6 @@ public:
 	void DestroyAll();
 
 private:
-	// GameObject::Destroy()だけがRegisterDestroyを呼べるようにする
-	friend class GameObject;
-
 	std::vector<Slot> _slots;
 	// 削除されて空いたスロットのインデックスを保持する配列
 	std::vector<unsigned int> _freeIndices;
@@ -61,8 +59,12 @@ private:
 	// このフラグが立っている間 = OnDestory内でゲームオブジェクトを生成した場合はDebug実行で停止する仕組みにする
 	bool _isProcessingGC = false;
 
-	// GameObjectから破棄することを要求される（削除予約）
-	void RegisterDestroy(const Handle& handle);
+	IDestroyQueue& _iDestroyQueue = *this; // これをGameObjectに渡す
+
 	// Handleを使ってGameObjectを削除する（実際の解放（ProcessGC専用））
 	void Remove(const Handle& handle);
+
+	// GameObjectから破棄することを要求される（削除予約）
+	// IDestroyQueue を介して継承
+	void RegisterDestroy(const Handle& handle) override;
 };

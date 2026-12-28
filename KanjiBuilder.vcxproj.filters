@@ -227,5 +227,8 @@
     <ClInclude Include="Source\Core\FrameTime.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
+    <ClInclude Include="Source\Core\Interface\IDestroyQueue.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

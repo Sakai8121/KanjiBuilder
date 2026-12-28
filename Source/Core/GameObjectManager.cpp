@@ -23,7 +23,7 @@ GameObject* GameObjectManager::Create(Scene* scene)
 	}
 
 	Handle handle = Handle(index, _slots[index].generation);
-	_slots[index].gameObject = std::make_unique<GameObject>(handle, scene, this);
+	_slots[index].gameObject = std::make_unique<GameObject>(handle, scene, _iDestroyQueue);
 
 	// 生成時に「Start待ちキュー」にハンドルを積んでおく
 	_pendingStarts.push_back(handle);

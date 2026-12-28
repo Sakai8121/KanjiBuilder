@@ -65,6 +65,7 @@
     <ClInclude Include="Source\Core\Handle.h" />
     <ClInclude Include="Source\Core\InputManager.h" />
     <ClInclude Include="Source\Core\Interface\ICollidable.h" />
+    <ClInclude Include="Source\Core\Interface\IDestroyQueue.h" />
     <ClInclude Include="Source\Core\Interface\IRenderable.h" />
     <ClInclude Include="Source\Core\Logger.h" />
     <ClInclude Include="Source\Core\Math.h" />
