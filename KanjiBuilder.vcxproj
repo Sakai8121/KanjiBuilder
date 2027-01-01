@@ -44,6 +44,7 @@
     <ClCompile Include="Source\Core\GameObjectManager.cpp" />
     <ClCompile Include="Source\Core\Time.cpp" />
     <ClCompile Include="Source\Core\TransformComponent.cpp" />
+    <ClCompile Include="Source\Game\Common\HealthComponent.cpp" />
     <ClCompile Include="Source\Game\Scene\GameScene.cpp" />
     <ClCompile Include="Source\Game\Scene\TestScene.cpp" />
     <ClCompile Include="Source\main.cpp" />
@@ -78,6 +79,7 @@
     <ClInclude Include="Source\Core\Time.h" />
     <ClInclude Include="Source\Core\TransformComponent.h" />
     <ClInclude Include="Source\Core\Vector2.h" />
+    <ClInclude Include="Source\Game\Common\HealthComponent.h" />
     <ClInclude Include="Source\Game\Scene\GameScene.h" />
     <ClInclude Include="Source\Game\Scene\TestScene.h" />
   </ItemGroup>
